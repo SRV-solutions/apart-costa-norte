@@ -14,7 +14,10 @@ export default function Pie() {
         </p>
         <p className="pie-srv">
           <a href="https://wearesrv.com" target="_blank" rel="noopener">
-            Powered by <strong>SRV</strong>
+            <img src="/srv-logo-64.png" srcSet="/srv-logo-128.png 2x" alt="" width={22} height={22} loading="lazy" />
+            <span>
+              Powered by <strong>SRV</strong>
+            </span>
           </a>
         </p>
       </div>

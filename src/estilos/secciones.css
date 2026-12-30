@@ -38,8 +38,9 @@
 .pie a { text-underline-offset: 5px; }
 .pie-redes { display: flex; justify-content: center; gap: 28px; margin-top: 10px; }
 .pie-redes a, .pie-srv a { display: inline-flex; align-items: center; min-height: 46px; }
-.pie-srv { margin-top: 22px; font-size: 0.9375rem; }
-.pie-srv a { gap: 0.35em; text-decoration: none; }
+.pie-srv { margin-top: 22px; font-size: 0.875rem; }
+.pie-srv a { gap: 6px; text-decoration: none; }
+.pie-srv img { width: 22px; height: 22px; object-fit: contain; }
 @media (hover: hover) {
   .pie-srv a:hover { text-decoration: underline; }
 }
