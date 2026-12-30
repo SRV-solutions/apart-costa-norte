@@ -17,11 +17,15 @@ export const MAPA = {
   incrustado: "https://maps.google.com/maps?cid=12787301189434431491&hl=es&z=16&output=embed",
 };
 
-// Puntuaciones leídas en cada sitio el 29/12/2026: cambian, hay que actualizarlas a mano
+// Para mostrar Booking alcanza con pegar acá el link que pase el apart. Vacío, no aparece.
+const BOOKING = "";
+
+// Puntuaciones leídas en cada sitio el 29/12/2026: cambian, hay que actualizarlas a mano.
+// Al sumar el link de Booking, comprobar la suya en esa ficha.
 export const RESENAS = [
   { sitio: "Google", puntaje: "4,1", sobre: 5, cantidad: "143 reseñas", link: MAPA.link },
-  { sitio: "Booking", puntaje: "9,4", sobre: 10, cantidad: "40 comentarios", link: "https://www.booking.com/hotel/ar/apart-costa-norte.es-ar.html" },
-];
+  { sitio: "Booking", puntaje: "9,4", sobre: 10, cantidad: "40 comentarios", link: BOOKING },
+].filter((r) => r.link);
 
 export const NOCHES_MINIMAS = 2;
 export const PERSONAS_MAXIMAS = 6;
@@ -43,33 +47,20 @@ export const UNIDADES = [
   { id: "sextuple", nombre: "Séxtuple", cantidad: 1, max: 6, detalle: "Dúplex" },
 ];
 
-// Las que tienen fotos. `unidad` es la que queda elegida al consultar (vacía: la que recomienden).
-// Fotos: [archivo, qué se ve, ancho en píxeles si no es 1200]
+// Las que tienen fotos en el Drive. `unidad` es la que queda elegida al consultar.
+// Fotos: [archivo, qué se ve]
 export const AMBIENTES = [
-  {
-    id: "monoambiente",
-    unidad: "",
-    nombre: "Monoambiente",
-    texto: "Un solo ambiente amplio, con mesa para comer adentro. Contanos cuántos son y te decimos cuál les queda mejor.",
-    fotos: [
-      ["mono-1", "Monoambiente con mesa, sillas y cama junto al ventanal", 800],
-      ["mono-2", "Cama matrimonial y cama individual", 800],
-      ["mono-3", "Vista general, con heladera, televisor y mesa", 800],
-      ["mono-4", "Heladera, microondas, pava eléctrica y mesada", 800],
-      ["mono-5", "Comedor del monoambiente grande", 800],
-      ["mono-6", "Cama matrimonial con mesas de luz", 800],
-      ["mono-7", "Baño privado", 800],
-    ],
-  },
   {
     id: "dos-ambientes",
     unidad: "triple",
     nombre: "Dos ambientes",
-    texto: "Dormitorio con cama matrimonial, separado del estar con cama individual. Para tres personas.",
+    texto: "Dormitorio con cama matrimonial, separado del estar con cama individual y mesa. Para tres personas.",
     fotos: [
       ["dos-1", "Dormitorio con cama matrimonial, respaldo de madera y toallas"],
-      ["dos-3", "Baño privado"],
       ["dos-4", "Estar con mesa y cama individual"],
+      ["dos-2", "Mesa para comer, junto al ventanal"],
+      ["dos-5", "Heladera, microondas, pava eléctrica y mesada"],
+      ["dos-3", "Baño privado"],
     ],
   },
   {
@@ -112,7 +103,7 @@ export const EQUIPAMIENTO_VARIABLE =
 export const OPCIONALES = [
   { id: "desayuno", nombre: "Desayuno completo", texto: "A pedido: facturas, pan, bizcochitos, fiambre, queso, mermeladas e infusiones." },
   { id: "jacuzzi", nombre: "Jacuzzi climatizado", texto: "Independiente de la piscina. Se habilita con reserva previa: no queda encendido todo el día." },
-  { id: "batas", nombre: "Batas y reposeras", texto: "Se alquilan aparte." },
+  { id: "batas", nombre: "Batas y reposeras", texto: "En el jardín hay reposeras. Si querés las tuyas para la estadía, también se alquilan, igual que las batas." },
   { id: "mascota", nombre: "Viajar con mascota", texto: "Con aviso y confirmación previa." },
 ];
 

@@ -29,19 +29,23 @@ export default function Unidades({ personas, cambiar }) {
               <span>
                 {u.cantidad} {u.cantidad > 1 ? "unidades" : "unidad"}
               </span>
-              {u.detalle && <span className="tipos-detalle">{u.detalle}</span>}
+              <span className="tipos-detalle">{u.detalle}</span>
+              <a href="#consultar" onClick={() => elegir(u.id)} aria-label={`Consultar ${u.nombre.toLowerCase()}`}>
+                Consultar
+              </a>
             </li>
           ))}
         </ul>
+        <h3 className="unidades-titulo">Mirá dos por dentro</h3>
         <div className="unidades">
           {AMBIENTES.map((u) => (
             <article className="unidad" key={u.id}>
               <div className="unidad-fotos">
                 <ul className="deslizable" aria-label={`Fotos: ${u.nombre}`}>
-                  {u.fotos.map(([foto, alt, ancho], i) => (
+                  {u.fotos.map(([foto, alt], i) => (
                     <li key={foto}>
                       <button type="button" onClick={() => setGaleria({ unidad: u, indice: i })}>
-                        <Foto nombre={foto} alt={alt} ancho={ancho} sizes="(min-width: 960px) 30vw, (min-width: 640px) 46vw, 92vw" />
+                        <Foto nombre={foto} alt={alt} sizes="(min-width: 640px) 46vw, 92vw" />
                       </button>
                     </li>
                   ))}
@@ -50,7 +54,7 @@ export default function Unidades({ personas, cambiar }) {
                   <LuImages aria-hidden="true" /> Ver {u.fotos.length} fotos
                 </button>
               </div>
-              <h3>{u.nombre}</h3>
+              <h4>{u.nombre}</h4>
               <p>{u.texto}</p>
               <a className="boton borde" href="#consultar" onClick={() => elegir(u.unidad)}>
                 Consultar {u.nombre.toLowerCase()}
