@@ -2,9 +2,9 @@
 
 Los textos y datos salen del brief de Maiten Eizaga (29/12/2026). La web no muestra precios, por su pedido.
 
-- **Dos ambientes:** el brief los pone entre las triples; Instagram decía hasta 4 personas.
-- **Fotos por unidad:** en el Drive solo hay interiores de dos unidades, la de dos ambientes y el dúplex. Faltan los de la
-  matrimonial, las cuádruples, la quíntuple y las demás triples: están en la lista, sin foto. No se usan más las de la web vieja.
+- **Dos ambientes:** el brief los pone entre las triples; Instagram decía hasta 4 personas, igual que Booking.
+- **Fotos por unidad:** faltan la matrimonial y la quíntuple, que no tienen fotos identificadas en el Drive ni en Booking.
+  Las de la triple y la cuádruple salen de su ficha de Booking (capturas de unos 630 px): si tienen los originales, reemplazarlas.
 - **Foto de «Dos ambientes»:** la pared del dormitorio tiene la pintura descascarada; se recortó la foto y se sacó otra igual.
   Convendría una nueva.
 - **Saldo a favor de la seña:** falta definir cuánto tiempo vale.

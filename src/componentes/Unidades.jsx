@@ -36,16 +36,16 @@ export default function Unidades({ personas, cambiar }) {
             </li>
           ))}
         </ul>
-        <h3 className="unidades-titulo">Mirá dos por dentro</h3>
+        <h3 className="unidades-titulo">Miralas por dentro</h3>
         <div className="unidades">
           {AMBIENTES.map((u) => (
             <article className="unidad" key={u.id}>
               <div className="unidad-fotos">
                 <ul className="deslizable" aria-label={`Fotos: ${u.nombre}`}>
-                  {u.fotos.map(([foto, alt], i) => (
+                  {u.fotos.map(([foto, alt, ancho], i) => (
                     <li key={foto}>
                       <button type="button" onClick={() => setGaleria({ unidad: u, indice: i })}>
-                        <Foto nombre={foto} alt={alt} sizes="(min-width: 640px) 46vw, 92vw" />
+                        <Foto nombre={foto} alt={alt} ancho={ancho} sizes="(min-width: 640px) 46vw, 92vw" />
                       </button>
                     </li>
                   ))}

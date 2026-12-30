@@ -48,9 +48,24 @@ export const UNIDADES = [
   { id: "sextuple", nombre: "Séxtuple", cantidad: 1, max: 6, detalle: "Dúplex" },
 ];
 
-// Las que tienen fotos en el Drive. `unidad` es la que queda elegida al consultar.
-// Fotos: [archivo, qué se ve]
+// Las que tienen fotos: dos ambientes y dúplex, del Drive; triple y cuádruple, de la ficha del apart en Booking, que dice
+// de qué unidad es cada una. `unidad` es la que queda elegida al consultar.
+// Fotos: [archivo, qué se ve, ancho en píxeles si no es 1200]
 export const AMBIENTES = [
+  {
+    id: "triple",
+    unidad: "triple",
+    nombre: "Triple",
+    texto: "Cama matrimonial, otra individual y mesa para comer. Hay en planta baja y también con techo de madera a la vista.",
+    fotos: [
+      ["triple-1", "Triple en planta baja: cama matrimonial con toallas"],
+      ["triple-2", "Triple en planta baja: cama individual, mesa y horno eléctrico"],
+      ["triple-3", "Triple en planta baja: heladera, mesada, pava y horno eléctricos", 629],
+      ["triple-4", "Triple con techo de madera: cama matrimonial", 629],
+      ["triple-5", "Triple con techo de madera: mesa, televisor y aire acondicionado", 629],
+      ["triple-6", "Triple con techo de madera: cama individual, heladera y microondas", 629],
+    ],
+  },
   {
     id: "dos-ambientes",
     unidad: "triple",
@@ -62,6 +77,18 @@ export const AMBIENTES = [
       ["dos-2", "Mesa para comer, junto al ventanal"],
       ["dos-5", "Heladera, microondas, pava eléctrica y mesada"],
       ["dos-3", "Baño privado"],
+    ],
+  },
+  {
+    id: "cuadruple",
+    unidad: "cuadruple",
+    nombre: "Cuádruple",
+    texto: "Dormitorio con cama matrimonial y cocina aparte, con anafe y horno eléctrico. Para cuatro personas.",
+    fotos: [
+      ["cuadruple-1", "Cama matrimonial con mesas de luz y toallas", 629],
+      ["cuadruple-2", "Cocina con anafe, horno eléctrico y heladera", 629],
+      ["cuadruple-3", "Mesa para comer y paso a la otra habitación", 629],
+      ["cuadruple-4", "Microondas, pava eléctrica y cafetera", 629],
     ],
   },
   {
