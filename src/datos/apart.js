@@ -1,4 +1,4 @@
-// Todos los datos del apart que muestra la web. Salen de su Instagram (placas «Info útil» del 29/12/2026) y, donde
+// Todos los datos del apart que muestra la web. Salen de las placas «Info útil v2» de su Drive (29/12/2026, las mismas de Instagram) y, donde
 // Instagram no dice nada, de departamentoscostanorte.com.ar. Lo que falta confirmar está en docs/pendientes.md.
 // Las tarifas y todo lo que es de ejemplo está aparte, en ejemplos.js.
 export const CONTACTO = {
@@ -34,13 +34,11 @@ export const UNIDADES = [
     capacidad: "De 2 a 5 personas",
     texto: "Un solo ambiente amplio, con mesa para comer adentro. Hay para 2 o 3 personas y más grandes, para 4 o 5.",
     fotos: [
-      ["mono-1", "Monoambiente con mesa, sillas y cama junto al ventanal"],
-      ["mono-2", "Cama matrimonial y cama individual"],
-      ["mono-3", "Vista general, con heladera, televisor y mesa"],
+      ["mono-1", "Monoambiente con mesa, banquetas y cama al fondo"],
+      ["mono-2", "Mesa y cama junto al ventanal"],
+      ["mono-3", "Cama con luz de lectura"],
       ["mono-4", "Heladera, microondas, pava eléctrica y mesada"],
-      ["mono-5", "Comedor del monoambiente grande"],
-      ["mono-6", "Cama matrimonial con mesas de luz"],
-      ["mono-7", "Baño privado"],
+      ["mono-5", "Baño privado"],
     ],
   },
   {
@@ -51,11 +49,10 @@ export const UNIDADES = [
     capacidad: "Hasta 4 personas",
     texto: "Dormitorio con cama matrimonial, separado del estar. Para familias o para quien quiere dormir aparte.",
     fotos: [
-      ["dos-2", "Dormitorio con cama matrimonial y puerta al balcón"],
-      ["dos-1", "Dormitorio con paso al estar"],
-      ["dos-3", "Dormitorio con aire acondicionado"],
-      ["dos-4", "Cama individual junto a la ventana"],
-      ["dos-5", "Estar con cama individual, microondas y pava eléctrica"],
+      ["dos-1", "Dormitorio con cama matrimonial y toallas"],
+      ["dos-2", "Dormitorio con respaldo de madera"],
+      ["dos-3", "Baño privado"],
+      ["dos-4", "Estar con cama individual, microondas y pava eléctrica"],
     ],
   },
   {
@@ -66,9 +63,9 @@ export const UNIDADES = [
     capacidad: "Hasta 6 personas",
     texto: "Dos plantas, dos entradas independientes, dos aires y dos televisores. El más cómodo para ir en grupo.",
     fotos: [
-      ["duplex-1", "Dormitorio del dúplex"],
-      ["duplex-2", "Escalera de madera a la planta alta"],
-      ["duplex-3", "Baño privado"],
+      ["duplex-1", "Dormitorio de la planta alta con techo de madera"],
+      ["duplex-2", "Cama matrimonial, televisor y salida al balcón"],
+      ["duplex-3", "Escalera de madera a la planta alta"],
     ],
   },
 ];
@@ -104,8 +101,8 @@ export const DISTANCIAS = [
 ];
 
 export const PASEOS = [
-  { nombre: "Parque termal", texto: "Agua que sale a más de 40 grados desde 1.260 metros de profundidad, y sector acuático.", foto: "termas-vapor", alt: "Vapor sobre una pileta del parque termal de Federación" },
-  { nombre: "Playas del lago", texto: "Arena, sombra y guardavidas en el centro de la ciudad, sobre el lago Salto Grande.", foto: "lago", alt: "Vista aérea de la costa arbolada del lago Salto Grande" },
+  { nombre: "Parque termal", texto: "Agua que sale a más de 40 grados desde 1.260 metros de profundidad, y sector acuático.", foto: "parque-termal", alt: "Pileta y palmeras del parque termal de Federación" },
+  { nombre: "Costanera y playas del lago", texto: "Arena, sombra y guardavidas en el centro de la ciudad, sobre el lago Salto Grande.", foto: "lago", alt: "Costanera del lago Salto Grande al atardecer" },
 ];
 
 export const INFO = [

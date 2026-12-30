@@ -26,7 +26,7 @@ a `main` se publica solo.
   `src/main.jsx`), logo en `src/componentes/Logo.jsx` y `public/logo.svg`.
 - Cuentas de fechas y mensaje de WhatsApp: `src/datos/consulta.js`.
 - Colores y diseño: `src/estilos.css`.
-- Fotos: `public/fotos`. Las de portada, piscina y paseos tienen además una versión `-chica` para el celular.
+- Fotos: `public/fotos`. Cada una tiene además una versión `-chica` (640 px) para el celular.
 - Título y vista previa al compartir: `index.html`. Ahí está también el dominio.
 
 Lo que falta confirmar con el apart está en `docs/pendientes.md`.

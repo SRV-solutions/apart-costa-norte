@@ -3,6 +3,13 @@ import Foto from "./Foto";
 
 const MESES = ["Enero", "Febrero", "Marzo", "Abril", "Mayo", "Junio", "Julio", "Agosto", "Septiembre", "Octubre", "Noviembre", "Diciembre"];
 
+const FOTOS = [
+  ["piscina", "Piscina con escalones", "Piscina con escalones, rodeada de palmeras"],
+  ["jacuzzi", "Jacuzzi climatizado, por turnos", "Jacuzzi al aire libre frente al jardín, con un plato de frutas en el borde"],
+  ["jardin", "Jardín con mesas y sombra", "Jardín con pasto, plantas grandes, mesa y banco"],
+  ["borde", "Reposeras al borde del agua", "Plato de frutas al borde de la piscina, con reposeras detrás"],
+];
+
 export default function Piscina() {
   const actual = new Date().getMonth();
 
@@ -29,20 +36,14 @@ export default function Piscina() {
           <span className="tibia">Climatizada</span>
           <span className="ahora">Ahora: {climatizada(actual + 1) ? "climatizada" : "fresca"}</span>
         </p>
-        <div className="piscina-fotos">
-          <figure>
-            <Foto nombre="reposeras" alto={1080} alt="Reposeras al borde de la piscina" sizes="(min-width: 760px) 40vw, 100vw" />
-            <figcaption>Reposeras al borde del agua</figcaption>
-          </figure>
-          <figure>
-            <Foto nombre="jacuzzi" alt="Jacuzzi al aire libre frente a las unidades" sizes="(min-width: 760px) 27vw, 50vw" />
-            <figcaption>Jacuzzi climatizado, por turnos</figcaption>
-          </figure>
-          <figure>
-            <Foto nombre="jardin" alto={907} alt="Mesa y sillas blancas en el jardín" sizes="(min-width: 760px) 33vw, 50vw" />
-            <figcaption>Mesas en el jardín</figcaption>
-          </figure>
-        </div>
+        <ul className="tira" aria-label="Fotos de los espacios comunes">
+          {FOTOS.map(([foto, texto, alt]) => (
+            <li key={foto}>
+              <Foto nombre={foto} alt={alt} sizes="(min-width: 960px) 23vw, 72vw" />
+              <p>{texto}</p>
+            </li>
+          ))}
+        </ul>
       </div>
     </section>
   );

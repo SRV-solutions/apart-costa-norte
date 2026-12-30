@@ -39,7 +39,7 @@ export default function Galeria({ nombre, fotos, indice, mover, cerrar }) {
       }}
     >
       <figure>
-        <img src={`/fotos/${foto}.webp`} alt={alt} width="800" height="600" />
+        <img src={`/fotos/${foto}.webp`} alt={alt} />
         <figcaption aria-live="polite">
           <span>{alt}</span>
           <span>

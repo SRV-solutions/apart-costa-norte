@@ -19,8 +19,8 @@ export default function Portada({ consulta, cambiar }) {
         </div>
         <Foto
           className="portada-foto"
-          nombre="piscina-palmeras"
-          alt="Piscina de Apart Costa Norte rodeada de palmeras, reposeras y la galería de las unidades"
+          nombre="portada"
+          alt="Piscina de Apart Costa Norte con reposeras, palmeras y las unidades detrás"
           sizes="(min-width: 960px) 44vw, 100vw"
           prioridad
         />

@@ -23,7 +23,7 @@ export default function Ubicacion() {
         <div className="paseos">
           {PASEOS.map((p) => (
             <article key={p.nombre}>
-              <Foto nombre={p.foto} alt={p.alt} ancho={800} alto={600} chica={480} sizes="(min-width: 760px) 50vw, 100vw" />
+              <Foto nombre={p.foto} alt={p.alt} alto={900} sizes="(min-width: 760px) 50vw, 100vw" />
               <h3>{p.nombre}</h3>
               <p>{p.texto}</p>
             </article>

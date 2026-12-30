@@ -46,7 +46,7 @@ test("el mensaje lleva lo elegido y nada más", () => {
 
 test("todas las fotos existen", () => {
   const fotos = [...UNIDADES.flatMap((u) => u.fotos.map((f) => f[0])), ...PASEOS.map((p) => p.foto)];
-  for (const f of fotos) assert.ok(fs.existsSync(`public/fotos/${f}.webp`), f);
+  for (const f of fotos) for (const v of ["", "-chica"]) assert.ok(fs.existsSync(`public/fotos/${f}${v}.webp`), f + v);
   assert.equal(DISTANCIAS[0].metros, 0);
 });
 

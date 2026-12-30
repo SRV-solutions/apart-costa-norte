@@ -28,8 +28,15 @@ Se ve solo en local, con la etiqueta «Ejemplo». En la web publicada está ocul
 
 Falta saber si las reposeras se cobran.
 
+Las placas «Info útil» y «Info útil v2» del Drive dicen lo mismo que Instagram y no contradicen lo que muestra la web.
+
 ## Marca y fotos
 
-- Falta el Drive con la marca nueva. Hasta entonces se usan los colores de Instagram y un logo redibujado.
-- Las fotos de las unidades son de la web vieja: chicas (800 × 600) y quizás desactualizadas.
-- Las del parque termal y el lago también: confirmar que las pueden usar.
+- Logo, colores y fotos salen del Drive «Apart Costa Norte — Fotos Editadas». El logo está calcado de las imágenes de
+  «Branding»: si tienen el original en vectores (AI, SVG o PDF), reemplazarlo.
+- Las fotos no dicen a qué unidad pertenecen. Se repartieron por lo que se ve: confirmar que estén bien puestas.
+  Monoambiente: IMG_5666 a 5683. Dos ambientes: IMG_5497, 5502 y 5510. Dúplex: IMG_5658 y 5664.
+- Quedan dos fotos de la web vieja: la escalera del dúplex y el estar con cama individual de dos ambientes.
+- La foto del parque termal es de su Instagram.
+- No se usaron fotos con personas. En el Drive hay varias del jacuzzi con gente: si las quieren, hace falta su permiso.
+- Los originales pesados y los crudos no están en el repositorio.

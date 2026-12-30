@@ -4,6 +4,7 @@ import { INCLUIDO, OPCIONALES, UNIDADES } from "../datos/apart";
 import { sirve } from "../datos/consulta";
 import { adicionalDe, pesos, tarifaDe } from "../datos/ejemplos";
 import Ejemplo from "./Ejemplo";
+import Foto from "./Foto";
 import Galeria from "./Galeria";
 
 function Tarifa({ id }) {
@@ -42,12 +43,20 @@ export default function Unidades({ personas, cambiar }) {
         <div className="unidades">
           {UNIDADES.map((u) => (
             <article className="unidad" key={u.id}>
-              <button className="unidad-foto" type="button" onClick={() => setGaleria({ unidad: u, indice: 0 })}>
-                <img src={`/fotos/${u.fotos[0][0]}.webp`} alt={u.fotos[0][1]} width="800" height="600" loading="lazy" decoding="async" />
-                <span className="unidad-ver">
+              <div className="unidad-fotos">
+                <ul className="unidad-tira" aria-label={`Fotos: ${u.nombre}`}>
+                  {u.fotos.map(([foto, alt], i) => (
+                    <li key={foto}>
+                      <button type="button" onClick={() => setGaleria({ unidad: u, indice: i })}>
+                        <Foto nombre={foto} alt={alt} sizes="(min-width: 960px) 30vw, (min-width: 640px) 46vw, 92vw" />
+                      </button>
+                    </li>
+                  ))}
+                </ul>
+                <button className="unidad-ver" type="button" onClick={() => setGaleria({ unidad: u, indice: 0 })}>
                   <LuImages aria-hidden="true" /> Ver {u.fotos.length} fotos
-                </span>
-              </button>
+                </button>
+              </div>
               <h3>{u.nombre}</h3>
               <p className="unidad-capacidad">
                 <LuUsers aria-hidden="true" /> {u.capacidad}

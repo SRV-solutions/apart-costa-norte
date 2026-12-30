@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
-import { LuMessageCircle } from "react-icons/lu";
+import { LuMapPin, LuMessageCircle, LuPhone } from "react-icons/lu";
+import { CONTACTO } from "./datos/apart";
 import Cabecera from "./componentes/Cabecera";
 import Portada from "./componentes/Portada";
 import Unidades from "./componentes/Unidades";
@@ -15,7 +16,7 @@ export default function App() {
   const [consulta, setConsulta] = useState({ llegada: "", salida: "", personas: 2, unidad: "", extras: [] });
   const cambiar = (datos) => setConsulta((c) => ({ ...c, ...datos }));
 
-  // En el celular, el botón fijo se esconde mientras se ve alguno de los dos formularios
+  // En el celular, la barra fija se esconde mientras se ve alguno de los dos formularios
   const [formularioALaVista, setFormularioALaVista] = useState(false);
   useEffect(() => {
     const visibles = new Set();
@@ -43,9 +44,17 @@ export default function App() {
         <Consulta consulta={consulta} cambiar={cambiar} />
       </main>
       <Pie />
-      <a className={`boton barra-movil${formularioALaVista ? " escondida" : ""}`} href="#consultar">
-        <LuMessageCircle aria-hidden="true" /> Consultar fechas
-      </a>
+      <div className={`barra-movil${formularioALaVista ? " escondida" : ""}`}>
+        <a className="boton borde" href={`tel:${CONTACTO.telefono}`} aria-label="Llamar">
+          <LuPhone aria-hidden="true" />
+        </a>
+        <a className="boton borde" href={CONTACTO.mapa} target="_blank" rel="noopener" aria-label="Cómo llegar">
+          <LuMapPin aria-hidden="true" />
+        </a>
+        <a className="boton" href="#consultar">
+          <LuMessageCircle aria-hidden="true" /> Consultar fechas
+        </a>
+      </div>
     </>
   );
 }

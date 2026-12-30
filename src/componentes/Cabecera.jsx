@@ -18,7 +18,6 @@ export default function Cabecera() {
       <div className="ancho cabecera-fila">
         <a className="marca" href="#contenido" aria-label="Apart Costa Norte, inicio">
           <Logo />
-          <span>Apart Costa Norte</span>
         </a>
         <button className="boton-menu" type="button" aria-expanded={abierto} aria-controls="menu" onClick={() => setAbierto(!abierto)}>
           {abierto ? <LuX aria-hidden="true" /> : <LuMenu aria-hidden="true" />}
