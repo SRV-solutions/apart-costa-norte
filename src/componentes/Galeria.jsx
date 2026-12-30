@@ -1,4 +1,4 @@
-import { useEffect, useRef } from "react";
+import { useLayoutEffect, useRef } from "react";
 import { LuChevronLeft, LuChevronRight, LuX } from "react-icons/lu";
 
 // Fotos en grande. <dialog> ya resuelve el foco, Escape y que no se pueda tocar lo de atrás.
@@ -8,7 +8,8 @@ export default function Galeria({ nombre, fotos, indice, mover, cerrar }) {
   const [foto, alt] = fotos[indice];
   const paso = (n) => mover((indice + n + fotos.length) % fotos.length);
 
-  useEffect(() => {
+  // Layout: al cerrar corre antes de que React saque el <dialog>, y el foco vuelve al botón que lo abrió
+  useLayoutEffect(() => {
     const d = dialogo.current;
     d.showModal();
     document.documentElement.classList.add("sin-scroll");

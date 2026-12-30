@@ -20,28 +20,41 @@ h3 { font-size: 1.75rem; line-height: 1.15; }
 .ancho { width: min(1240px, 100% - 2 * var(--margen)); margin-inline: auto; }
 .seccion { padding-block: clamp(64px, 9vw, 128px); }
 .titulo { max-width: 40rem; margin-bottom: clamp(30px, 4vw, 56px); }
-.titulo p { margin-top: 14px; }
-.titulo p, .bajada { max-width: 36rem; font-size: 1.1875rem; text-wrap: pretty; }
+.titulo .bajada { margin-top: 14px; }
+/* Etiqueta en mayúsculas espaciadas, como en las placas «Info útil» */
+.etiqueta { display: flex; align-items: center; gap: 14px; margin-bottom: 18px; color: var(--texto-suave); font-size: 0.875rem; font-weight: 600; line-height: 1.3; letter-spacing: 0.16em; text-transform: uppercase; }
+.bloque .etiqueta { color: var(--sobre-bloque); }
+.etiqueta-icono { display: grid; place-items: center; flex: none; width: 54px; height: 54px; border-radius: 50%; background: var(--hoja); color: var(--crema-clara); font-size: 1.875rem; }
+.icono-marca { fill: currentColor; stroke: currentColor; stroke-width: 8; }
+.bajada { max-width: 36rem; font-size: 1.1875rem; text-wrap: pretty; }
 
 /* Bloque oscuro que empieza con el arco del logo */
-.bloque { position: relative; margin-top: var(--arco); background: var(--bloque); color: var(--sobre-bloque); --arco: clamp(18px, 4vw, 60px); }
+.bloque { --logo-vapor: var(--crema-clara); --logo-arco: var(--logo-arco-oscuro); position: relative; margin-top: var(--arco); background: var(--bloque); color: var(--sobre-bloque); --arco: clamp(18px, 4vw, 60px); }
 .bloque::before { content: ""; position: absolute; inset: auto 0 calc(100% - 1px); height: var(--arco); border-radius: 50% 50% 0 0 / 100% 100% 0 0; background: inherit; }
 .bloque :focus-visible { outline-color: var(--agua); }
 
 .boton { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 50px; padding: 12px 24px; border: 1.5px solid var(--accion); border-radius: 999px; background: var(--accion); color: var(--sobre-accion); font-weight: 600; line-height: 1.2; text-decoration: none; transition: background-color 0.2s, border-color 0.2s, color 0.2s; }
-.boton:hover { border-color: var(--accion-hover); background: var(--accion-hover); }
 .boton.borde { background: transparent; color: var(--texto); }
-.boton.borde:hover { border-color: var(--accion); background: var(--accion); color: var(--sobre-accion); }
 .boton svg { flex: none; font-size: 1.2em; }
+/* Solo con mouse: en el celular el hover queda pegado después de tocar */
+@media (hover: hover) {
+  .boton:hover { border-color: var(--accion-hover); background: var(--accion-hover); }
+  .boton.borde:hover { border-color: var(--accion); background: var(--accion); color: var(--sobre-accion); }
+}
 
 /* Fila de fotos que se pasa con el dedo */
 .deslizable { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
 .deslizable::-webkit-scrollbar { display: none; }
 .deslizable > li { flex: none; scroll-snap-align: start; }
 
+.video { position: relative; }
+.video video { display: block; height: auto; }
+.video button { position: absolute; right: 10px; bottom: 10px; display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 50%; background: var(--velo); color: var(--crema); font-size: 1.125rem; }
+.video button:focus-visible { border-radius: 50%; }
+
 .logo { display: block; width: 196px; height: auto; }
-.logo-vapor { fill: currentColor; }
-.logo-horizonte { fill: var(--salvia); }
+.logo-vapor { fill: var(--logo-vapor); }
+.logo-horizonte { fill: var(--logo-arco); }
 
 .ejemplo { display: inline-block; margin-left: 4px; padding: 3px 10px; border-radius: 999px; background: var(--tibia); color: var(--petroleo); font-size: 0.875rem; font-weight: 600; line-height: 1.4; white-space: nowrap; }
 .oculto { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
@@ -49,7 +62,6 @@ h3 { font-size: 1.75rem; line-height: 1.15; }
 .saltar:focus { top: 12px; }
 
 @media (max-width: 639px) {
-  :root { --margen: 18px; }
   .logo { width: 168px; }
 }
 

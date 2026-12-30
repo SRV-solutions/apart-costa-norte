@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
-import { DISTANCIAS, PASEOS, PERSONAS_MAXIMAS, UNIDADES } from "./apart.js";
+import { DISTANCIAS, ESPACIOS, PASEOS, PERSONAS_MAXIMAS, UNIDADES } from "./apart.js";
 import { adicionalDe, resenas, tarifaDe } from "./ejemplos.js";
 import { climatizada, errorDeFechas, hoyISO, linkWhatsapp, mensaje, noches, sirve, sumarDias } from "./consulta.js";
 
@@ -45,9 +45,11 @@ test("el mensaje lleva lo elegido y nada más", () => {
   assert.equal(new URL(linkWhatsapp(texto)).searchParams.get("text"), texto);
 });
 
-test("todas las fotos existen", () => {
-  const fotos = [...UNIDADES.flatMap((u) => u.fotos.map((f) => f[0])), ...PASEOS.map((p) => p.foto)];
+test("todas las fotos y los videos existen", () => {
+  const lugares = [...ESPACIOS, ...PASEOS];
+  const fotos = ["portada", ...UNIDADES.flatMap((u) => u.fotos.map((f) => f[0])), ...lugares.flatMap((l) => l.foto ?? [])];
   for (const f of fotos) for (const v of ["", "-chica"]) assert.ok(fs.existsSync(`public/fotos/${f}${v}.webp`), f + v);
+  for (const v of lugares.flatMap((l) => l.video ?? [])) for (const e of ["mp4", "webp"]) assert.ok(fs.existsSync(`public/videos/${v}.${e}`), v);
   assert.equal(DISTANCIAS[0].metros, 0);
 });
 
@@ -56,4 +58,11 @@ test("cada unidad tiene tarifa y se leen los adicionales y las reseñas", () => 
   assert.ok(adicionalDe("jacuzzi"));
   assert.equal(adicionalDe("desayuno"), null);
   assert.equal(resenas().length, 3);
+});
+
+test("el color de la barra del navegador es el mismo en los tres lugares", () => {
+  const leer = (f) => fs.readFileSync(f, "utf8");
+  const [claro, oscuro] = ["claro", "oscuro"].map((m) => leer("src/datos/tema.js").match(new RegExp(`${m}: "(#\\w+)"`))[1]);
+  assert.ok(leer("index.html").includes(`"${oscuro}" : "${claro}"`));
+  assert.ok(leer("src/estilos/tema.css").includes(`--crema: ${claro}`) && leer("src/estilos/tema.css").includes(`--petroleo: ${oscuro}`));
 });

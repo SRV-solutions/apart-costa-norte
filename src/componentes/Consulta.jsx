@@ -1,8 +1,10 @@
 import { useState } from "react";
-import { LuMail, LuMapPin, LuMessageCircle, LuPhone } from "react-icons/lu";
+import { LuMail, LuMessageCircle, LuPhone } from "react-icons/lu";
 import { CONTACTO, OPCIONALES, UNIDADES } from "../datos/apart";
 import { errorDeFechas, linkWhatsapp, mensaje, noches, sirve } from "../datos/consulta";
 import Fechas from "./Fechas";
+import IconoMarca from "./IconoMarca";
+import Titulo from "./Titulo";
 
 export default function Consulta({ consulta, cambiar }) {
   const [enviado, setEnviado] = useState(false);
@@ -19,7 +21,11 @@ export default function Consulta({ consulta, cambiar }) {
   const enviar = (e) => {
     e.preventDefault();
     setEnviado(true);
-    if (!error) window.open(linkWhatsapp(mensaje(consulta)), "_blank", "noopener");
+    if (error) return;
+    const link = linkWhatsapp(mensaje(consulta));
+    // En el celular se abre en el lugar: el navegador de Instagram y el de Facebook pueden bloquear las ventanas nuevas
+    if (matchMedia("(pointer: coarse)").matches) window.location.href = link;
+    else window.open(link, "_blank", "noopener");
   };
 
   const marcar = (id) => cambiar({ extras: extras.includes(id) ? extras.filter((x) => x !== id) : [...extras, id] });
@@ -28,8 +34,13 @@ export default function Consulta({ consulta, cambiar }) {
     <section id="consultar" className="seccion consultar">
       <div className="ancho consultar-grilla">
         <div>
-          <h2>Contanos cuándo venís</h2>
-          <p className="bajada">Armamos el mensaje con lo que elijas y se abre tu WhatsApp. Te respondemos con disponibilidad y tarifa.</p>
+          <Titulo
+            icono="palmera"
+            etiqueta="Reservas"
+            texto="Armamos el mensaje con lo que elijas y se abre tu WhatsApp. Te respondemos con disponibilidad y tarifa."
+          >
+            Contanos cuándo venís
+          </Titulo>
           <ul className="contacto">
             <li>
               <LuMessageCircle aria-hidden="true" />
@@ -47,7 +58,7 @@ export default function Consulta({ consulta, cambiar }) {
               <a href={`mailto:${CONTACTO.email}`}>{CONTACTO.email}</a>
             </li>
             <li>
-              <LuMapPin aria-hidden="true" />
+              <IconoMarca nombre="lugar" />
               <a href={CONTACTO.mapa} target="_blank" rel="noopener">{CONTACTO.direccion}</a>
             </li>
           </ul>

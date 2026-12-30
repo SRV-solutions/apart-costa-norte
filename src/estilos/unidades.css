@@ -6,8 +6,7 @@
 .unidad-fotos li button { display: block; width: 100%; padding: 0; border: 0; background: var(--fondo-alt); }
 .unidad-fotos img { width: 100%; aspect-ratio: 1 / 1.08; object-fit: cover; }
 .unidad-fotos :focus-visible { outline-offset: -5px; }
-.unidad-ver { position: absolute; bottom: 12px; left: 12px; display: flex; align-items: center; gap: 8px; min-height: 44px; padding: 8px 16px; border: 0; border-radius: 999px; background: var(--tarjeta); font-size: 0.9375rem; font-weight: 600; }
-.unidad-ver:hover { background: var(--fondo-alt); }
+.unidad-ver { position: absolute; bottom: 12px; left: 12px; display: flex; align-items: center; gap: 8px; min-height: 44px; padding: 8px 16px; border: 0; border-radius: 999px; background: var(--vidrio); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); font-size: 0.9375rem; font-weight: 600; }
 .unidad-capacidad { display: flex; align-items: center; gap: 8px; margin: 6px 0 10px; color: var(--texto-suave); font-weight: 600; }
 .unidad .tarifa { margin-top: 14px; }
 .unidad .boton { margin-top: auto; }

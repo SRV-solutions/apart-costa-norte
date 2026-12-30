@@ -9,7 +9,7 @@
 .distancias strong, .distancias span { display: block; }
 .distancias strong { font-weight: 600; }
 .paseos { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px; margin-bottom: 36px; }
-.paseos img { width: 100%; aspect-ratio: 4 / 3; border-radius: var(--radio); object-fit: cover; }
+.paseos :is(img, video) { width: 100%; aspect-ratio: 4 / 3; border-radius: var(--radio); object-fit: cover; }
 .paseos h3 { margin: 20px 0 6px; }
 .paseos p { max-width: 34rem; }
 
@@ -32,24 +32,29 @@
 .info details p { padding: 0 44px 24px 0; }
 
 /* Pie */
-.pie { padding-block: 48px 40px; text-align: center; }
-.pie .logo { width: 264px; margin: 0 auto 18px; }
+.pie { padding-block: 48px calc(40px + env(safe-area-inset-bottom)); text-align: center; }
+.pie .logo { width: 264px; margin: 0 auto 12px; }
+.pie .etiqueta { justify-content: center; }
 .pie a { text-underline-offset: 5px; }
 .pie-redes { display: flex; justify-content: center; gap: 28px; margin-top: 10px; }
 .pie-redes a, .pie-srv a { display: inline-flex; align-items: center; min-height: 46px; }
 .pie-srv { margin-top: 22px; font-size: 0.9375rem; }
 .pie-srv a { gap: 0.35em; text-decoration: none; }
-.pie-srv a:hover { text-decoration: underline; }
+@media (hover: hover) {
+  .pie-srv a:hover { text-decoration: underline; }
+}
 
-@media (max-width: 959px) {
-  .info-grilla, .resenas-grilla { grid-template-columns: minmax(0, 1fr); }
+@media (max-width: 1099px) {
   .distancias { display: grid; gap: 26px; height: auto; }
   .distancias::before { top: 10px; right: auto; bottom: 30px; left: 9px; width: 2px; height: auto; }
   .distancias li, .distancias li:last-child { position: relative; left: 0; width: auto; padding: 0 0 0 38px; transform: none; text-align: left; }
   .distancias li:last-child::before { right: auto; left: 0; }
 }
 
+@media (max-width: 959px) {
+  .info-grilla, .resenas-grilla { grid-template-columns: minmax(0, 1fr); }
+}
+
 @media (max-width: 639px) {
   .paseos { grid-template-columns: minmax(0, 1fr); }
-  .pie { padding-bottom: calc(104px + env(safe-area-inset-bottom)); }
 }

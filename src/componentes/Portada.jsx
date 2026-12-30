@@ -4,17 +4,17 @@ import Foto from "./Foto";
 export default function Portada({ consulta, cambiar }) {
   const seguir = (e) => {
     e.preventDefault();
-    document.getElementById("consultar").scrollIntoView();
+    document.querySelector("#consultar form").scrollIntoView();
   };
 
   return (
     <section className="portada">
       <div className="ancho portada-grilla">
         <div className="portada-texto">
+          <p className="etiqueta">Federación · Entre Ríos</p>
           <h1>Tu pausa, a&nbsp;50&nbsp;metros de las Termas</h1>
           <p className="bajada">
-            Unidades equipadas para 2 a 6 personas, con piscina y jardín, en una zona tranquila de Federación, Entre Ríos. Hace más de 20
-            años que recibimos familias.
+            Unidades equipadas para 2 a 6 personas, con piscina y jardín, en una zona tranquila. Hace más de 20 años que recibimos familias.
           </p>
         </div>
         <Foto

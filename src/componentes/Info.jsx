@@ -1,14 +1,14 @@
 import { LuPlus } from "react-icons/lu";
 import { INFO } from "../datos/apart";
+import Titulo from "./Titulo";
 
 export default function Info() {
   return (
     <section id="info" className="seccion info">
       <div className="ancho info-grilla">
-        <div className="titulo">
-          <h2>Lo que conviene saber antes de venir</h2>
-          <p>¿Te quedó otra duda? Escribinos y te contestamos nosotros, los dueños.</p>
-        </div>
+        <Titulo icono="info" etiqueta="Info útil" texto="¿Te quedó otra duda? Escribinos y te contestamos nosotros, los dueños.">
+          Lo que conviene saber antes de venir
+        </Titulo>
         <div>
           {INFO.map(([pregunta, respuesta], i) => (
             <details key={pregunta} open={i === 0}>

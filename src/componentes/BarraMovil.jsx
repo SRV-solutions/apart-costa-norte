@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
-import { LuMapPin, LuMessageCircle, LuPhone } from "react-icons/lu";
+import { LuMessageCircle, LuPhone } from "react-icons/lu";
 import { CONTACTO } from "../datos/apart";
+import IconoMarca from "./IconoMarca";
 
 // Accesos fijos abajo, solo en el celular
 export default function BarraMovil() {
@@ -22,7 +23,7 @@ export default function BarraMovil() {
         <LuPhone aria-hidden="true" />
       </a>
       <a className="boton borde" href={CONTACTO.mapa} target="_blank" rel="noopener" aria-label="Cómo llegar">
-        <LuMapPin aria-hidden="true" />
+        <IconoMarca nombre="lugar" />
       </a>
       <a className="boton" href="#consultar">
         <LuMessageCircle aria-hidden="true" /> Consultar fechas

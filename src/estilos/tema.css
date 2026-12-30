@@ -5,13 +5,18 @@
   --petroleo: #223941;
   --salvia: #8aa396;
   --crema: #ebe2d2;
+  --crema-clara: #f5f1e8; /* vapor y letras del logo sobre oscuro, IMG_5995 */
+  --hoja: #5a7063; /* fondo de las historias destacadas y arco del logo sobre claro, IMG_5996 */
+  --logo-arco-oscuro: #88a49b; /* IMG_5995 */
+  --velo: rgb(16 30 35 / 0.72);
+  --galeria: rgb(16 30 35 / 0.96);
   --agua: #9fd0d3;
   --tibia: #eebd8b;
 
   --titulos: "Cormorant Garamond Variable", Georgia, serif;
   --textos: "DM Sans Variable", system-ui, sans-serif;
   --radio: 14px;
-  --margen: 20px;
+  --margen: max(20px, env(safe-area-inset-left), env(safe-area-inset-right));
 }
 
 :root,
@@ -19,7 +24,11 @@
   color-scheme: light;
   --fondo: #f7f3e8;
   --fondo-alt: var(--crema);
+  --logo-vapor: var(--petroleo);
+  --logo-arco: var(--hoja);
   --tarjeta: #f7f3e8;
+  --vidrio: rgb(247 243 232 / 0.84);
+  --borde-vidrio: rgb(255 255 255 / 0.7);
   --campo: #fff;
   --texto: var(--petroleo);
   --texto-suave: #4f6558;
@@ -38,7 +47,11 @@
   color-scheme: dark;
   --fondo: #182a30;
   --fondo-alt: var(--petroleo);
+  --logo-vapor: var(--crema-clara);
+  --logo-arco: var(--logo-arco-oscuro);
   --tarjeta: #2b454e;
+  --vidrio: rgb(43 69 78 / 0.84);
+  --borde-vidrio: rgb(245 241 232 / 0.28);
   --campo: #182a30;
   --texto: #f3ede1;
   --texto-suave: #b0c4b9;

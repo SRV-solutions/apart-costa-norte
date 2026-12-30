@@ -6,6 +6,7 @@ export default function Pie() {
     <footer className="pie bloque">
       <div className="ancho">
         <Logo />
+        <p className="etiqueta">Federación · Entre Ríos</p>
         <p>{CONTACTO.direccion}</p>
         <p className="pie-redes">
           <a href={CONTACTO.instagram} target="_blank" rel="noopener">Instagram</a>

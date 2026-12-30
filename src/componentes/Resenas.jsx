@@ -1,5 +1,6 @@
 import { resenas } from "../datos/ejemplos";
 import Ejemplo from "./Ejemplo";
+import Titulo from "./Titulo";
 
 export default function Resenas() {
   const lista = resenas();
@@ -8,9 +9,9 @@ export default function Resenas() {
   return (
     <section id="resenas" className="seccion resenas">
       <div className="ancho">
-        <div className="titulo">
-          <h2>Lo que cuentan al volver</h2>
-        </div>
+        <Titulo icono="estrella" etiqueta="Reseñas">
+          Lo que cuentan al volver
+        </Titulo>
         <div className="resenas-grilla">
           {lista.map((r) => (
             <figure key={r.texto}>

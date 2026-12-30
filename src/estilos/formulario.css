@@ -14,7 +14,7 @@
 .campo input:focus ~ .campo-ayuda { visibility: hidden; }
 
 .consultar-grilla { display: grid; grid-template-columns: 1fr 1.25fr; gap: clamp(36px, 6vw, 96px); align-items: start; }
-.consultar .bajada { margin-top: 18px; }
+.consultar .titulo { margin-bottom: 0; }
 .contacto { margin-top: 26px; }
 .contacto li { display: flex; gap: 14px; }
 .contacto svg { flex: none; margin-top: 13px; font-size: 1.2rem; color: var(--texto-suave); }
@@ -40,10 +40,11 @@
 }
 
 @media (max-width: 639px) {
-  .formulario-fechas { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 10px; }
-  .formulario-fechas .campo-personas { grid-column: 1 / -1; }
-  .campo input { padding-right: 32px; }
-  .campo-caja > svg { right: 10px; }
+  .formulario-fechas, .reserva { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 10px; }
+  .campo-personas { grid-column: 1 / -1; }
+  /* La fecha elegida necesita todo el ancho: el ícono se ve solo con el campo vacío */
+  .campo input:not(.vacio) { padding-right: 8px; }
+  .campo input:not(.vacio) ~ svg { display: none; }
 }
 
 @media (max-width: 350px) {

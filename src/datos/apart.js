@@ -25,19 +25,22 @@ export const SECCIONES = [
   ["info", "Info útil"],
 ];
 
+// Fotos: [archivo, qué se ve, ancho en píxeles si no es 1200]
 export const UNIDADES = [
   {
     id: "monoambiente",
     nombre: "Monoambiente",
     max: 5,
     capacidad: "De 2 a 5 personas",
-    texto: "Un solo ambiente amplio, con mesa para comer adentro. Hay para 2 o 3 personas y más grandes, para 4 o 5.",
+    texto: "Un solo ambiente amplio, con mesa para comer adentro. Hay monoambientes para 2 o 3 personas y otros más grandes, para 4 o 5.",
     fotos: [
-      ["mono-1", "Monoambiente con mesa, banquetas y cama al fondo"],
-      ["mono-2", "Mesa y cama junto al ventanal"],
-      ["mono-3", "Cama con luz de lectura"],
-      ["mono-4", "Heladera, microondas, pava eléctrica y mesada"],
-      ["mono-5", "Baño privado"],
+      ["mono-1", "Monoambiente con mesa, sillas y cama junto al ventanal", 800],
+      ["mono-2", "Cama matrimonial y cama individual", 800],
+      ["mono-3", "Vista general, con heladera, televisor y mesa", 800],
+      ["mono-4", "Heladera, microondas, pava eléctrica y mesada", 800],
+      ["mono-5", "Comedor del monoambiente grande", 800],
+      ["mono-6", "Cama matrimonial con mesas de luz", 800],
+      ["mono-7", "Baño privado", 800],
     ],
   },
   {
@@ -50,7 +53,7 @@ export const UNIDADES = [
       ["dos-1", "Dormitorio con cama matrimonial y toallas"],
       ["dos-2", "Dormitorio con respaldo de madera"],
       ["dos-3", "Baño privado"],
-      ["dos-4", "Estar con cama individual, microondas y pava eléctrica"],
+      ["dos-4", "Estar con mesa y cama individual"],
     ],
   },
   {
@@ -62,7 +65,12 @@ export const UNIDADES = [
     fotos: [
       ["duplex-1", "Dormitorio de la planta alta con techo de madera"],
       ["duplex-2", "Cama matrimonial, televisor y salida al balcón"],
-      ["duplex-3", "Escalera de madera a la planta alta"],
+      ["duplex-3", "Planta baja con cama individual y escalera"],
+      ["duplex-4", "Estar de la planta alta con mesa, banquetas y otra cama"],
+      ["duplex-5", "Cama del estar, junto al ventanal"],
+      ["duplex-6", "Heladera, microondas, horno eléctrico y mesada"],
+      ["duplex-7", "Uno de los baños"],
+      ["duplex-8", "Balcón a la calle"],
     ],
   },
 ];
@@ -89,6 +97,13 @@ export const OPCIONALES = [
 // Meses (1 a 12) con la piscina climatizada: «climatizada mayo–sep»
 export const MESES_CLIMATIZADA = [5, 6, 7, 8, 9];
 
+export const ESPACIOS = [
+  { video: "piscina-sol", texto: "Reposeras al sol, entre palmeras", alt: "Piscina con reposeras, sombrilla y palmeras" },
+  { foto: "jacuzzi", texto: "Jacuzzi climatizado, por turnos", alt: "Jacuzzi al aire libre frente al jardín, con un plato de frutas en el borde" },
+  { video: "jardin", texto: "Jardín con sombra y lugar para sentarse", alt: "Jardín con palmeras y banco, visto desde la galería de arriba" },
+  { foto: "piscina", texto: "Piscina con escalones", alt: "Piscina con escalones, rodeada de palmeras" },
+];
+
 // Metros desde el apart; una cuadra se cuenta como 100 m
 export const DISTANCIAS = [
   { metros: 0, nombre: "Apart Costa Norte", texto: "Antártida Argentina 584" },
@@ -98,15 +113,15 @@ export const DISTANCIAS = [
 ];
 
 export const PASEOS = [
-  { nombre: "Parque termal", texto: "Agua que sale a más de 40 grados desde 1.260 metros de profundidad, y sector acuático.", foto: "parque-termal", alt: "Pileta y palmeras del parque termal de Federación" },
-  { nombre: "Costanera y playas del lago", texto: "Arena, sombra y guardavidas en el centro de la ciudad, sobre el lago Salto Grande.", foto: "lago", alt: "Costanera del lago Salto Grande al atardecer" },
+  { nombre: "Parque termal", texto: "Agua que sale a más de 40 grados desde 1.260 metros de profundidad. También tiene un sector acuático.", foto: "parque-termal", alt: "Pileta y palmeras del parque termal de Federación" },
+  { nombre: "Costanera y playas del lago", texto: "Arena, sombra y guardavidas en el centro de la ciudad, sobre el lago Salto Grande.", video: "lago", alt: "Costanera del lago Salto Grande al atardecer" },
 ];
 
 export const INFO = [
   ["¿Cuál es la estadía mínima?", "Dos noches, en todas las unidades."],
   ["¿Cómo reservo?", "Con una seña del 50 %. Desde que te la confirmamos, quedan fijas tu fecha y tu tarifa."],
   ["¿Cómo puedo pagar?", "Por transferencia, depósito o tarjeta, en 3 cuotas sin interés."],
-  ["¿Cuáles son los horarios?", "Entrás desde las 12 del mediodía y dejás la unidad hasta las 9 de la mañana."],
+  ["¿Cuáles son los horarios?", "Entrás desde las 12 del mediodía y la salida es hasta las 9 de la mañana."],
   ["¿Puedo cocinar en la unidad?", "Las unidades no tienen cocina. Sí tienen heladera, microondas, pava eléctrica y vajilla básica para resolver desayunos y comidas simples."],
   ["¿Tienen cochera?", "No tenemos cochera propia dentro del complejo."],
   ["¿Puedo ir con mi mascota?", "Sí, con aviso y confirmación previa. Tiene un adicional y cada huésped responde por los daños."],

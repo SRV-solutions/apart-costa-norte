@@ -1,16 +1,15 @@
 /* Fotos en grande: siempre sobre fondo oscuro, en los dos modos */
-.galeria { width: 100vw; height: 100dvh; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; background: rgb(16 30 35 / 0.96); color: var(--crema); }
+.galeria { width: 100vw; height: 100dvh; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; background: var(--galeria); color: var(--crema); }
 .galeria[open] { display: grid; place-items: center; }
 .galeria figure { max-width: calc(100vw - 176px); }
 .galeria img { width: auto; max-height: calc(100dvh - 120px); margin-inline: auto; border-radius: var(--radio); }
 .galeria figcaption { display: flex; justify-content: space-between; gap: 20px; margin-top: 14px; }
 .galeria figcaption span:last-child { flex: none; }
 .galeria-boton { position: absolute; display: grid; place-items: center; width: 52px; height: 52px; padding: 0; border: 0; border-radius: 50%; background: var(--crema); color: var(--petroleo); font-size: 1.5rem; }
-.galeria-boton:hover { background: var(--agua); }
 .galeria :focus-visible { border-radius: 50%; outline-color: var(--agua); }
-.cerrar { top: calc(20px + env(safe-area-inset-top)); right: 20px; }
-.antes { top: calc(50% - 26px); left: 20px; }
-.despues { top: calc(50% - 26px); right: 20px; }
+.cerrar { top: calc(20px + env(safe-area-inset-top)); right: var(--margen); }
+.antes { top: calc(50% - 26px); left: var(--margen); }
+.despues { top: calc(50% - 26px); right: var(--margen); }
 
 @media (max-width: 639px) {
   .galeria figure { max-width: calc(100vw - 24px); }

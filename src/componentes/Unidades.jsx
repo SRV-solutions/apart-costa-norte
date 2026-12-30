@@ -6,6 +6,7 @@ import { adicionalDe, pesos, tarifaDe } from "../datos/ejemplos";
 import Ejemplo from "./Ejemplo";
 import Foto from "./Foto";
 import Galeria from "./Galeria";
+import Titulo from "./Titulo";
 
 function Tarifa({ id }) {
   const tarifa = tarifaDe(id);
@@ -36,19 +37,18 @@ export default function Unidades({ personas, cambiar }) {
   return (
     <section id="unidades" className="seccion">
       <div className="ancho">
-        <div className="titulo">
-          <h2>Elegí tu lugar</h2>
-          <p>Tres tipos de unidad, todas con baño privado y aire frío-calor.</p>
-        </div>
+        <Titulo icono="cama" etiqueta="Unidades y servicios" texto="Tres tipos de unidad, todas con baño privado y aire frío-calor.">
+          Elegí tu lugar
+        </Titulo>
         <div className="unidades">
           {UNIDADES.map((u) => (
             <article className="unidad" key={u.id}>
               <div className="unidad-fotos">
                 <ul className="deslizable" aria-label={`Fotos: ${u.nombre}`}>
-                  {u.fotos.map(([foto, alt], i) => (
+                  {u.fotos.map(([foto, alt, ancho], i) => (
                     <li key={foto}>
                       <button type="button" onClick={() => setGaleria({ unidad: u, indice: i })}>
-                        <Foto nombre={foto} alt={alt} sizes="(min-width: 960px) 30vw, (min-width: 640px) 46vw, 92vw" />
+                        <Foto nombre={foto} alt={alt} ancho={ancho} sizes="(min-width: 960px) 30vw, (min-width: 640px) 46vw, 92vw" />
                       </button>
                     </li>
                   ))}
