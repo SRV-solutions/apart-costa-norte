@@ -200,6 +200,9 @@ h3 { font-family: var(--titulos); font-size: 1.75rem; font-weight: 600; line-hei
   .menu.abierto { display: flex; }
   .menu a:not(.boton) { padding-block: 14px; font-size: 1.1875rem; border-bottom: 1px solid var(--linea); }
   .menu .boton { min-height: 50px; margin-top: 20px; }
+  .contacto { gap: 0; }
+  .contacto a, .pie-redes a { display: flex; align-items: center; min-height: 46px; }
+  .contacto svg { margin-top: 13px; }
   .portada-grilla { display: block; }
   .portada-texto { padding: 20px 0 26px; }
   .portada-texto .bajada { margin-top: 16px; }
