@@ -1,7 +1,7 @@
 // TODO lo que hay en este archivo es de EJEMPLO y en la web lleva la etiqueta «Ejemplo». Antes de publicar, los
-// dueños tienen que dar el dato real: se reemplaza acá y se pone `ejemplo: false`. Con MOSTRAR_EJEMPLOS en false
-// desaparece de la web todo lo que siga siendo de ejemplo.
-export const MOSTRAR_EJEMPLOS = true;
+// dueños tienen que dar el dato real: se reemplaza acá y se pone `ejemplo: false`. Lo que siga siendo de ejemplo se
+// ve solo con `npm run dev`: en la web publicada no aparece. (En las pruebas import.meta.env no existe.)
+export const MOSTRAR_EJEMPLOS = import.meta.env?.DEV ?? true;
 
 // Precio por persona y por noche. Los de dos ambientes y dúplex son los que publicaron en Instagram el 28/12/2026
 // para esa semana (no aclaran si son por noche); el del monoambiente está inventado.

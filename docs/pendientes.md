@@ -2,7 +2,7 @@
 
 ## De ejemplo: hay que reemplazarlo
 
-En la web lleva la etiqueta «Ejemplo» y está todo en `src/datos/ejemplos.js`.
+Se ve solo en local, con la etiqueta «Ejemplo». En la web publicada está oculto. Está todo en `src/datos/ejemplos.js`.
 
 | Qué | Qué dice hoy | De dónde sale |
 | --- | --- | --- |

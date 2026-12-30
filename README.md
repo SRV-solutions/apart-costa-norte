@@ -15,8 +15,8 @@ Y abrir http://localhost:3490. En PowerShell, `npx vite --port 3490`.
 ## Dónde cambiar cada cosa
 
 - Textos, teléfonos, unidades, servicios, meses de piscina climatizada y preguntas: `src/datos/apart.js`.
-- Tarifas, precio de adicionales y reseñas, hoy **de ejemplo**: `src/datos/ejemplos.js`. Con `MOSTRAR_EJEMPLOS` en
-  `false` no se ve nada de eso.
+- Tarifas, precio de adicionales y reseñas, hoy **de ejemplo**: `src/datos/ejemplos.js`. Se ven solo
+  con `npm run dev`; en la web publicada no aparecen hasta que tengan `ejemplo: false`.
 - Marca nueva: colores y tipografías en las primeras líneas de `src/estilos.css` (las fuentes se cargan en
   `src/main.jsx`), logo en `src/componentes/Logo.jsx` y `public/logo.svg`.
 - Cuentas de fechas y mensaje de WhatsApp: `src/datos/consulta.js`.
