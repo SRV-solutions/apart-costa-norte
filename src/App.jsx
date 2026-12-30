@@ -5,6 +5,7 @@ import Portada from "./componentes/Portada";
 import Unidades from "./componentes/Unidades";
 import Piscina from "./componentes/Piscina";
 import Ubicacion from "./componentes/Ubicacion";
+import Resenas from "./componentes/Resenas";
 import Info from "./componentes/Info";
 import Consulta from "./componentes/Consulta";
 import Pie from "./componentes/Pie";
@@ -37,6 +38,7 @@ export default function App() {
         <Unidades personas={consulta.personas} cambiar={cambiar} />
         <Piscina />
         <Ubicacion />
+        <Resenas />
         <Info />
         <Consulta consulta={consulta} cambiar={cambiar} />
       </main>

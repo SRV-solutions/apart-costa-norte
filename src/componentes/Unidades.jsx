@@ -2,7 +2,29 @@ import { useState } from "react";
 import { LuCheck, LuImages, LuUsers } from "react-icons/lu";
 import { INCLUIDO, OPCIONALES, UNIDADES } from "../datos/apart";
 import { sirve } from "../datos/consulta";
+import { adicionalDe, pesos, tarifaDe } from "../datos/ejemplos";
+import Ejemplo from "./Ejemplo";
 import Galeria from "./Galeria";
+
+function Tarifa({ id }) {
+  const tarifa = tarifaDe(id);
+  if (!tarifa) return null;
+  return (
+    <p className="tarifa">
+      <strong>{pesos(tarifa.precio)}</strong> por persona, por noche <Ejemplo dato={tarifa} />
+    </p>
+  );
+}
+
+function Adicional({ id }) {
+  const adicional = adicionalDe(id);
+  if (!adicional) return null;
+  return (
+    <dd>
+      <strong>{adicional.texto}</strong> <Ejemplo dato={adicional} />
+    </dd>
+  );
+}
 
 export default function Unidades({ personas, cambiar }) {
   const [galeria, setGaleria] = useState(null); // { unidad, indice }
@@ -31,6 +53,7 @@ export default function Unidades({ personas, cambiar }) {
                 <LuUsers aria-hidden="true" /> {u.capacidad}
               </p>
               <p>{u.texto}</p>
+              <Tarifa id={u.id} />
               <a className="boton borde" href="#consultar" onClick={() => elegir(u)}>
                 Consultar {u.nombre.toLowerCase()}
               </a>
@@ -56,6 +79,7 @@ export default function Unidades({ personas, cambiar }) {
                 <div key={o.id}>
                   <dt>{o.nombre}</dt>
                   <dd>{o.texto}</dd>
+                  <Adicional id={o.id} />
                 </div>
               ))}
             </dl>

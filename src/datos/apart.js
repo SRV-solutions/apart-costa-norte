@@ -1,6 +1,6 @@
 // Todos los datos del apart que muestra la web. Salen de su Instagram (placas «Info útil» del 29/12/2026) y, donde
 // Instagram no dice nada, de departamentoscostanorte.com.ar. Lo que falta confirmar está en docs/pendientes.md.
-// Sin precios a propósito: los que publican en Instagram son de una semana puntual.
+// Las tarifas y todo lo que es de ejemplo está aparte, en ejemplos.js.
 export const CONTACTO = {
   whatsapp: "5493456496308",
   whatsappVisible: "+54 9 3456 49-6308",
@@ -87,7 +87,7 @@ export const INCLUIDO = [
 ];
 
 export const OPCIONALES = [
-  { id: "desayuno", nombre: "Desayuno completo", texto: "A pedido: facturas, pan, bizcochitos, fiambre, queso, mermeladas e infusiones." },
+  { id: "desayuno", nombre: "Desayuno completo", texto: "A pedido: facturas, pan, bizcochitos, fiambre, queso, mermeladas e infusiones. $12.000 por persona y por día." },
   { id: "jacuzzi", nombre: "Jacuzzi climatizado", texto: "Por turnos, con reserva previa." },
   { id: "mascota", nombre: "Viajar con mascota", texto: "Con aviso y confirmación previa. Tiene un adicional." },
 ];
@@ -112,7 +112,7 @@ export const INFO = [
   ["¿Cuál es la estadía mínima?", "Dos noches, en todas las unidades."],
   ["¿Cómo reservo?", "Con una seña del 50 %. Desde que te la confirmamos, quedan fijas tu fecha y tu tarifa."],
   ["¿Cómo puedo pagar?", "Por transferencia, depósito o tarjeta, en 3 cuotas sin interés."],
-  ["¿A qué hora puedo entrar?", "Desde las 12 del mediodía."],
+  ["¿Cuáles son los horarios?", "Entrás desde las 12 del mediodía y dejás la unidad hasta las 9 de la mañana."],
   ["¿Puedo cocinar en la unidad?", "Las unidades no tienen cocina. Sí tienen heladera, microondas, pava eléctrica y vajilla básica para resolver desayunos y comidas simples."],
   ["¿Tienen cochera?", "No tenemos cochera propia dentro del complejo."],
   ["¿Puedo ir con mi mascota?", "Sí, con aviso y confirmación previa. Tiene un adicional y cada huésped responde por los daños."],

@@ -2,6 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import { DISTANCIAS, PASEOS, PERSONAS_MAXIMAS, UNIDADES } from "./apart.js";
+import { adicionalDe, resenas, tarifaDe } from "./ejemplos.js";
 import { climatizada, errorDeFechas, hoyISO, linkWhatsapp, mensaje, noches, sirve, sumarDias } from "./consulta.js";
 
 test("noches y suma de días, también al cambiar de mes y de año", () => {
@@ -47,4 +48,11 @@ test("todas las fotos existen", () => {
   const fotos = [...UNIDADES.flatMap((u) => u.fotos.map((f) => f[0])), ...PASEOS.map((p) => p.foto)];
   for (const f of fotos) assert.ok(fs.existsSync(`public/fotos/${f}.webp`), f);
   assert.equal(DISTANCIAS[0].metros, 0);
+});
+
+test("cada unidad tiene tarifa y se leen los adicionales y las reseñas", () => {
+  for (const u of UNIDADES) assert.ok(tarifaDe(u.id).precio > 0, u.id);
+  assert.ok(adicionalDe("jacuzzi"));
+  assert.equal(adicionalDe("desayuno"), null);
+  assert.equal(resenas().length, 3);
 });

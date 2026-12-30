@@ -1,32 +1,35 @@
-# Para confirmar con el apart antes de publicar
+# Para confirmar con los dueños antes de publicar
 
-Los datos salen del Instagram (@apartcostanorte, al 29/12/2026) y, donde no alcanza, de departamentoscostanorte.com.ar.
+## De ejemplo: hay que reemplazarlo
 
-## Datos que no coinciden entre sus publicaciones
+En la web lleva la etiqueta «Ejemplo» y está todo en `src/datos/ejemplos.js`.
 
-- **Jacuzzi.** El 28/12 dice que está incluido; el 29/12, que es un adicional con reserva. La web dice adicional.
-- **Capacidad.** Instagram: dúplex hasta 6 y departamento hasta 4. Web vieja: hasta 5 en los dos. La web nueva usa
-  Instagram. Para el monoambiente (2 a 5) solo hay dato en la web vieja.
+| Qué | Qué dice hoy | De dónde sale |
+| --- | --- | --- |
+| Tarifa dúplex | $25.000 por persona y por noche | Instagram, 28/12/2026, solo para esa semana. No aclara «por noche» |
+| Tarifa dos ambientes | $30.000 por persona y por noche | Igual que la anterior |
+| Tarifa monoambiente | $32.000 por persona y por noche | Inventada |
+| Jacuzzi | $15.000 por turno | Inventado |
+| Mascota | $8.000 por noche | Inventado |
+| Tres reseñas | Textos de muestra, sin nombres | Inventadas: reemplazar por reales, con permiso |
 
-## Datos que salen de la web vieja y pueden haber cambiado
+## Encontrado en internet: confirmar
 
-- Ingreso desde las 12 del mediodía.
-- Las unidades no tienen cocina.
-- Vajilla básica incluida.
-- Dúplex con dos entradas, dos aires y dos televisores.
-- Teléfono fijo (03456) 48-1090, mail y segundo WhatsApp.
+| Dato | Fuente |
+| --- | --- |
+| Entrada desde las 12 y salida hasta las 9 | Kayak y Skyscanner. Alooja, una ficha vieja, dice 11:30 y 9:30 |
+| Jacuzzi con cargo y por turno | Instagram del 29/12 y Booking (leído desde el buscador). El 28/12 publicaron que está incluido |
+| Dúplex hasta 6 y dos ambientes hasta 4 | Instagram. Su web vieja dice hasta 5 en los dos |
+| Monoambiente de 2 a 5 personas | Solo su web vieja |
+| Sin cocina, vajilla básica, dúplex con dos entradas, dos aires y dos televisores | Solo su web vieja |
+| Desayuno a $12.000 por persona y por día | Instagram, 29/12/2026 |
+| Piscina climatizada de mayo a septiembre | Instagram. Otra ficha dice de diciembre a Pascua |
+| Teléfono fijo, mail y segundo WhatsApp | Su web vieja |
 
-## Datos que faltan
+Falta saber si las reposeras se cobran.
 
-- Horario de salida.
-- Tarifas. En Instagram publicaron, para la semana del 28/12: dúplex $25.000 y departamento $30.000 por persona, y
-  desayuno $12.000 por persona y por día. No están en la web porque cambian. ¿Las quieren mostrar?
-- Costo del adicional por mascota y del jacuzzi.
-- Reseñas reales, con permiso para usarlas.
+## Marca y fotos
 
-## Fotos
-
-- Las de las unidades son de la web vieja: chicas (800 × 600) y quizás desactualizadas. Conviene pedir nuevas, sobre
-  todo del dúplex, que tiene solo tres.
-- Las del parque termal y del lago también son de la web vieja: confirmar que las pueden usar.
-- El logo está redibujado a partir de la foto de perfil. Si tienen el original en vectores, reemplazarlo.
+- Falta el Drive con la marca nueva. Hasta entonces se usan los colores de Instagram y un logo redibujado.
+- Las fotos de las unidades son de la web vieja: chicas (800 × 600) y quizás desactualizadas.
+- Las del parque termal y el lago también: confirmar que las pueden usar.

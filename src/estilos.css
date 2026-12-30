@@ -82,12 +82,24 @@ h3 { font-family: var(--titulos); font-size: 1.75rem; font-weight: 600; line-hei
 .unidad-capacidad { display: flex; align-items: center; gap: 8px; margin: 6px 0 10px; color: var(--salvia); font-weight: 600; }
 .unidad .boton { margin-top: auto; }
 .unidad p:last-of-type { margin-bottom: 22px; }
+.unidad .tarifa { margin-top: 14px; }
 .servicios { display: grid; grid-template-columns: 1.3fr 1fr; gap: clamp(40px, 6vw, 88px); margin-top: clamp(56px, 7vw, 96px); padding-top: clamp(40px, 5vw, 64px); border-top: 1px solid var(--linea); }
 .incluido { columns: 2; column-gap: 32px; margin-top: 22px; }
 .incluido li { display: flex; gap: 12px; padding-block: 7px; break-inside: avoid; }
 .incluido svg { flex: none; margin-top: 5px; color: var(--salvia); }
 .opcionales { display: grid; gap: 18px; margin-top: 26px; }
 .opcionales dt { font-weight: 600; }
+
+.tarifa strong { font: 600 1.75rem/1 var(--titulos); font-variant-numeric: lining-nums; }
+.opcionales strong { font-weight: 600; }
+.ejemplo { display: inline-block; margin-left: 4px; padding: 3px 10px; border-radius: 999px; background: var(--tibia); color: var(--verde); font-size: 0.875rem; font-weight: 600; line-height: 1.4; white-space: nowrap; }
+
+/* Reseñas */
+.resenas { padding-top: 0; }
+.resenas-grilla { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(28px, 4vw, 56px); }
+.resenas figure { display: flex; flex-direction: column; gap: 20px; padding-top: 24px; border-top: 2px solid var(--salvia-claro); }
+.resenas blockquote { margin: 0; font: 500 1.5625rem/1.32 var(--titulos); text-wrap: pretty; }
+.resenas figcaption { margin-top: auto; }
 
 /* Piscina: una franja con los doce meses */
 .piscina { background: var(--verde); color: var(--papel); }
@@ -188,7 +200,7 @@ h3 { font-family: var(--titulos); font-size: 1.75rem; font-weight: 600; line-hei
   .portada-foto { height: min(64svh, 560px); }
   .reserva { width: calc(100% - 32px); margin: -64px auto 0; }
   .unidades { grid-template-columns: 1fr 1fr; row-gap: 52px; }
-  .servicios, .info-grilla, .consultar-grilla { grid-template-columns: 1fr; }
+  .servicios, .info-grilla, .consultar-grilla, .resenas-grilla { grid-template-columns: 1fr; }
   .distancias { height: auto; display: grid; gap: 26px; }
   .distancias::before { top: 10px; bottom: 30px; left: 9px; right: auto; width: 2px; height: auto; }
   .distancias li, .distancias li:last-child { position: relative; left: 0; width: auto; padding: 0 0 0 38px; transform: none; text-align: left; }
