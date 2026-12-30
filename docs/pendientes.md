@@ -10,9 +10,8 @@ Los textos y datos salen del brief de Maiten Eizaga (29/12/2026). La web no mues
 - **Saldo a favor de la seña:** falta definir cuánto tiempo vale.
 - **Terminal de ómnibus:** la web dice 3 cuadras; Booking, 4.
 - **Google:** la ficha se llama «Bungalows Costa Norte». Convendría cambiarle el nombre.
-- **Booking:** falta que el apart pase el link. Se pega en `BOOKING`, en `src/datos/apart.js`, y aparece solo; vacío, no se
-  muestra. La ficha encontrada el 29/12/2026 (booking.com/hotel/ar/apart-costa-norte.es-ar.html) tiene su dirección, pero dice
-  que no hay personal, que las piscinas pueden no estar incluidas y que se busca público joven: conviene corregirla antes.
+- **Booking:** la ficha que pasó el apart dice que no hay personal, que las piscinas pueden no estar incluidas y que se busca
+  público joven: conviene corregirla.
 - **Puntuaciones del 29/12/2026:** Google 4,1 de 5 con 143 reseñas; Booking 9,4 de 10 con 40 comentarios.
 - Se sacaron el teléfono fijo, el segundo WhatsApp y Facebook, que no están en el contacto oficial del brief.
 

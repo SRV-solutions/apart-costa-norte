@@ -1,3 +1,6 @@
+.puntaje { display: inline-flex; align-items: center; gap: 12px; min-height: 44px; margin-top: 14px; font-weight: 600; text-decoration-color: var(--salvia); text-underline-offset: 4px; }
+.puntaje strong { padding: 7px 10px; border-radius: 10px 10px 10px 0; background: var(--accion); color: var(--sobre-accion); font-size: 1.125rem; line-height: 1.1; }
+
 .portada { padding-bottom: clamp(48px, 6vw, 80px); background: var(--fondo-alt); }
 .portada-grilla { display: grid; grid-template: 1fr auto / 1.15fr 1fr; }
 .portada-texto { align-self: center; padding: 48px 56px 48px 0; }

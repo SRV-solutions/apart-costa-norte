@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { FaWhatsapp } from "react-icons/fa6";
+import { BOOKING } from "../datos/apart";
 import { abrirWhatsapp, errorDeFechas } from "../datos/consulta";
 import Fechas from "./Fechas";
 import Foto from "./Foto";
@@ -22,6 +23,12 @@ export default function Portada({ consulta, cambiar }) {
           <Simbolo />
           <h1>Tu pausa a&nbsp;50&nbsp;metros de las Termas de&nbsp;Federación</h1>
           <p className="bajada">Apart hotel familiar · Piscina, jardín y descanso en zona residencial tranquila.</p>
+          <a className="puntaje" href={BOOKING.link} target="_blank" rel="noopener">
+            <strong>{BOOKING.puntaje}</strong>
+            <span>
+              de {BOOKING.sobre} en {BOOKING.sitio}, {BOOKING.cantidad}
+            </span>
+          </a>
         </div>
         <Foto
           className="portada-foto"

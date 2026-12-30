@@ -17,15 +17,16 @@ export const MAPA = {
   incrustado: "https://maps.google.com/maps?cid=12787301189434431491&hl=es&z=16&output=embed",
 };
 
-// Para mostrar Booking alcanza con pegar acá el link que pase el apart. Vacío, no aparece.
-const BOOKING = "";
+// Puntuaciones leídas en cada sitio el 29/12/2026: cambian, hay que actualizarlas a mano
+export const BOOKING = {
+  sitio: "Booking",
+  puntaje: "9,4",
+  sobre: 10,
+  cantidad: "40 comentarios",
+  link: "https://www.booking.com/hotel/ar/apart-costa-norte.es.html",
+};
 
-// Puntuaciones leídas en cada sitio el 29/12/2026: cambian, hay que actualizarlas a mano.
-// Al sumar el link de Booking, comprobar la suya en esa ficha.
-export const RESENAS = [
-  { sitio: "Google", puntaje: "4,1", sobre: 5, cantidad: "143 reseñas", link: MAPA.link },
-  { sitio: "Booking", puntaje: "9,4", sobre: 10, cantidad: "40 comentarios", link: BOOKING },
-].filter((r) => r.link);
+export const RESENAS = [BOOKING, { sitio: "Google", puntaje: "4,1", sobre: 5, cantidad: "143 reseñas", link: MAPA.link }];
 
 export const NOCHES_MINIMAS = 2;
 export const PERSONAS_MAXIMAS = 6;
