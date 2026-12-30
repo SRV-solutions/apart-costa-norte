@@ -1,0 +1,23 @@
+# Web de Apart Costa Norte
+
+Página del apart de Federación, Entre Ríos. React 18 y Vite, sin servidor: las consultas salen por WhatsApp con el
+mensaje ya armado.
+
+## Verla en la computadora
+
+    npm install
+    npm run dev -- --port 3490
+
+Y abrir http://localhost:3490. En PowerShell, `npx vite --port 3490`.
+
+`npm test` corre las pruebas, `npm run lint` revisa el código y `npm run build` deja la web lista en `dist/`.
+
+## Dónde cambiar cada cosa
+
+- Textos, teléfonos, unidades, servicios, meses de piscina climatizada y preguntas: `src/datos/apart.js`.
+- Cuentas de fechas y mensaje de WhatsApp: `src/datos/consulta.js`.
+- Colores y diseño: `src/estilos.css`.
+- Fotos: `public/fotos`. Las de portada, piscina y paseos tienen además una versión `-chica` para el celular.
+- Título y vista previa al compartir: `index.html`. Ahí está el dominio previsto, apartcostanorte.wearesrv.com.
+
+Lo que falta confirmar con el apart está en `docs/pendientes.md`.
