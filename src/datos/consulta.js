@@ -1,5 +1,5 @@
 // Cuentas de la consulta: fechas, unidades que sirven y mensaje de WhatsApp. Las fechas van como "AAAA-MM-DD".
-import { CONTACTO, MESES_CLIMATIZADA, NOCHES_MINIMAS, OPCIONALES, UNIDADES } from "./apart.js";
+import { CONTACTO, MESES_CLIMATIZADA, NOCHES_MINIMAS, OPCIONALES, SALUDO, UNIDADES } from "./apart.js";
 
 const DIA = 86400000;
 const aUTC = (iso) => Date.UTC(+iso.slice(0, 4), +iso.slice(5, 7) - 1, +iso.slice(8, 10));
@@ -31,7 +31,7 @@ export const sirve = (unidad, personas) => personas <= unidad.max;
 export const climatizada = (mes) => MESES_CLIMATIZADA.includes(mes);
 
 export function mensaje({ llegada, salida, personas, unidad, extras = [] }) {
-  const lineas = ["Hola, quiero consultar disponibilidad en Apart Costa Norte."];
+  const lineas = [`${SALUDO}.`];
   if (llegada && salida) lineas.push(`Fechas: del ${fechaCorta(llegada)} al ${fechaCorta(salida)} (${noches(llegada, salida)} noches)`);
   lineas.push(`Personas: ${personas}`);
   const elegida = UNIDADES.find((u) => u.id === unidad);
@@ -42,3 +42,10 @@ export function mensaje({ llegada, salida, personas, unidad, extras = [] }) {
 }
 
 export const linkWhatsapp = (texto) => `https://wa.me/${CONTACTO.whatsapp}?text=${encodeURIComponent(texto)}`;
+
+// En el celular se abre en el lugar: el navegador de Instagram y el de Facebook pueden bloquear las ventanas nuevas
+export function abrirWhatsapp(consulta) {
+  const link = linkWhatsapp(mensaje(consulta));
+  if (matchMedia("(pointer: coarse)").matches) window.location.href = link;
+  else window.open(link, "_blank", "noopener");
+}

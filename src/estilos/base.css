@@ -4,7 +4,7 @@ html { scroll-behavior: smooth; scroll-padding-top: 88px; -webkit-text-size-adju
 html.sin-scroll { overflow: hidden; }
 body { margin: 0; overflow-x: clip; background: var(--fondo); color: var(--texto); font: 400 1.0625rem/1.6 var(--textos); }
 img { display: block; max-width: 100%; height: auto; }
-h1, h2, h3, p, ul, ol, dl, dd, figure, blockquote, fieldset { margin: 0; padding: 0; }
+h1, h2, h3, h4, p, ul, ol, dl, dd, figure, blockquote, fieldset { margin: 0; padding: 0; }
 ul, ol { list-style: none; }
 fieldset { min-width: 0; border: 0; }
 a { color: inherit; }
@@ -53,10 +53,10 @@ h3 { font-size: 1.75rem; line-height: 1.15; }
 .video button:focus-visible { border-radius: 50%; }
 
 .logo { display: block; width: 196px; height: auto; }
+.simbolo { display: block; width: 104px; margin-bottom: 18px; }
 .logo-vapor { fill: var(--logo-vapor); }
 .logo-horizonte { fill: var(--logo-arco); }
 
-.ejemplo { display: inline-block; margin-left: 4px; padding: 3px 10px; border-radius: 999px; background: var(--tibia); color: var(--petroleo); font-size: 0.875rem; font-weight: 600; line-height: 1.4; white-space: nowrap; }
 .oculto { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .saltar { position: fixed; top: -80px; left: 16px; z-index: 30; padding: 12px 18px; border-radius: 8px; background: var(--accion); color: var(--sobre-accion); }
 .saltar:focus { top: 12px; }

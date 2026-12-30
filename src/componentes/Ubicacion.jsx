@@ -1,4 +1,4 @@
-import { CONTACTO, DISTANCIAS, PASEOS } from "../datos/apart";
+import { CONTACTO, DISTANCIAS, MAPA, PASEOS, RESENAS } from "../datos/apart";
 import Foto from "./Foto";
 import IconoMarca from "./IconoMarca";
 import Titulo from "./Titulo";
@@ -10,7 +10,7 @@ export default function Ubicacion() {
   return (
     <section id="ubicacion" className="seccion">
       <div className="ancho">
-        <Titulo icono="lugar" etiqueta="Ubicación" texto="Las Termas, el lago y la terminal quedan a menos de cuatro cuadras.">
+        <Titulo icono="lugar" etiqueta="Ubicación" texto="A media cuadra de las Termas y a una cuadra del lago. Hace más de 20 años que recibimos familias.">
           Salís caminando a todo
         </Titulo>
         <ol className="distancias">
@@ -34,9 +34,29 @@ export default function Ubicacion() {
             </article>
           ))}
         </div>
-        <a className="boton borde" href={CONTACTO.mapa} target="_blank" rel="noopener">
-          <IconoMarca nombre="lugar" /> Cómo llegar
-        </a>
+        <div className="lugar">
+          <iframe className="mapa" src={MAPA.incrustado} title={`Mapa: ${CONTACTO.direccion}`} loading="lazy" referrerPolicy="no-referrer-when-downgrade" allowFullScreen />
+          <div>
+            <h3>Dónde estamos</h3>
+            <p>{CONTACTO.direccion}</p>
+            <a className="boton borde" href={MAPA.link} target="_blank" rel="noopener">
+              <IconoMarca nombre="lugar" /> Cómo llegar
+            </a>
+            <h3>Lo que dicen los huéspedes</h3>
+            <ul className="puntajes">
+              {RESENAS.map((s) => (
+                <li key={s.sitio}>
+                  <a href={s.link} target="_blank" rel="noopener">
+                    <strong>{s.puntaje}</strong>
+                    <span>
+                      de {s.sobre} en {s.sitio}, {s.cantidad}
+                    </span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
       </div>
     </section>
   );

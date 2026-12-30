@@ -1,13 +1,15 @@
-/* Colores de la marca (Drive «Branding») por su función, en modo claro y oscuro. El modo lo pone index.html en
+/* Colores de la marca (paleta «Refugio Botánico Termal» del brief de Maiten, 29/12/2026) por su función, en modo claro y oscuro. El modo lo pone index.html en
    <html data-tema> antes de pintar; lo cambia componentes/BotonTema.jsx. Ningún otro archivo lleva colores fijos. */
 :root {
   /* Fijos en los dos modos */
-  --petroleo: #223941;
-  --salvia: #8aa396;
-  --crema: #ebe2d2;
+  --petroleo: #243b42; /* azul petróleo oscuro: textos y bloques */
+  --salvia: #8ba9a0; /* verde agua mineral */
+  --crema: #eae2d3; /* beige lino */
+  --arena: #d8ccb8;
+  --botanico: #3f5448;
   --crema-clara: #f5f1e8; /* vapor y letras del logo sobre oscuro, IMG_5995 */
-  --hoja: #5a7063; /* fondo de las historias destacadas y arco del logo sobre claro, IMG_5996 */
-  --logo-arco-oscuro: #88a49b; /* IMG_5995 */
+  --hoja: #5a6f63; /* verde salvia profundo, el principal: botones, íconos y arco del logo */
+  --logo-arco-oscuro: var(--salvia);
   --velo: rgb(16 30 35 / 0.72);
   --galeria: rgb(16 30 35 / 0.96);
   --agua: #9fd0d3;
@@ -22,23 +24,23 @@
 :root,
 [data-tema="claro"] {
   color-scheme: light;
-  --fondo: #f7f3e8;
+  --fondo: #f7f3ec;
   --fondo-alt: var(--crema);
   --logo-vapor: var(--petroleo);
   --logo-arco: var(--hoja);
-  --tarjeta: #f7f3e8;
-  --vidrio: rgb(247 243 232 / 0.84);
+  --tarjeta: #f7f3ec;
+  --vidrio: rgb(247 243 236 / 0.84);
   --borde-vidrio: rgb(255 255 255 / 0.7);
   --campo: #fff;
   --texto: var(--petroleo);
-  --texto-suave: #4f6558;
-  --linea: #cbc1ae;
+  --texto-suave: var(--botanico);
+  --linea: var(--arena);
   --borde-campo: #7f8a82;
-  --accion: var(--petroleo);
-  --accion-hover: #4f6558;
-  --sobre-accion: #f7f3e8;
+  --accion: var(--hoja);
+  --accion-hover: var(--botanico);
+  --sobre-accion: #fffdf8;
   --bloque: var(--petroleo);
-  --sobre-bloque: #f7f3e8;
+  --sobre-bloque: #f7f3ec;
   --error: #96341f;
   --sombra: rgb(34 57 65 / 0.38);
 }

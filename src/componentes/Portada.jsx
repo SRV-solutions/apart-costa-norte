@@ -1,21 +1,27 @@
+import { useState } from "react";
+import { FaWhatsapp } from "react-icons/fa6";
+import { abrirWhatsapp, errorDeFechas } from "../datos/consulta";
 import Fechas from "./Fechas";
 import Foto from "./Foto";
+import Simbolo from "./Simbolo";
 
 export default function Portada({ consulta, cambiar }) {
-  const seguir = (e) => {
+  const [enviado, setEnviado] = useState(false);
+  const error = errorDeFechas(consulta.llegada, consulta.salida);
+
+  const enviar = (e) => {
     e.preventDefault();
-    document.querySelector("#consultar form").scrollIntoView();
+    setEnviado(true);
+    if (!error) abrirWhatsapp(consulta);
   };
 
   return (
     <section className="portada">
       <div className="ancho portada-grilla">
         <div className="portada-texto">
-          <p className="etiqueta">Federación · Entre Ríos</p>
-          <h1>Tu pausa, a&nbsp;50&nbsp;metros de las Termas</h1>
-          <p className="bajada">
-            Unidades equipadas para 2 a 6 personas, con piscina y jardín, en una zona tranquila. Hace más de 20 años que recibimos familias.
-          </p>
+          <Simbolo />
+          <h1>Tu pausa a&nbsp;50&nbsp;metros de las Termas de&nbsp;Federación</h1>
+          <p className="bajada">Apart hotel familiar · Piscina, jardín y descanso en zona residencial tranquila.</p>
         </div>
         <Foto
           className="portada-foto"
@@ -24,11 +30,14 @@ export default function Portada({ consulta, cambiar }) {
           sizes="(min-width: 960px) 44vw, 100vw"
           prioridad
         />
-        <form className="reserva" onSubmit={seguir} aria-label="Consultar fechas">
+        <form className="reserva" onSubmit={enviar} noValidate aria-label="Consultar fechas">
           <Fechas id="portada" consulta={consulta} cambiar={cambiar} />
           <button className="boton" type="submit">
-            Consultar
+            <FaWhatsapp aria-hidden="true" /> Consultá tu fecha por WhatsApp
           </button>
+          <p className="aviso error" role="status">
+            {enviado && error}
+          </p>
         </form>
       </div>
     </section>

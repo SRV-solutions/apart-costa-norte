@@ -1,7 +1,8 @@
 import { useState } from "react";
-import { LuMail, LuMessageCircle, LuPhone } from "react-icons/lu";
-import { CONTACTO, OPCIONALES, UNIDADES } from "../datos/apart";
-import { errorDeFechas, linkWhatsapp, mensaje, noches, sirve } from "../datos/consulta";
+import { FaWhatsapp } from "react-icons/fa6";
+import { LuInstagram, LuMail } from "react-icons/lu";
+import { CONTACTO, MAPA, OPCIONALES, SALUDO, UNIDADES } from "../datos/apart";
+import { abrirWhatsapp, errorDeFechas, linkWhatsapp, noches, sirve } from "../datos/consulta";
 import Fechas from "./Fechas";
 import IconoMarca from "./IconoMarca";
 import Titulo from "./Titulo";
@@ -21,11 +22,7 @@ export default function Consulta({ consulta, cambiar }) {
   const enviar = (e) => {
     e.preventDefault();
     setEnviado(true);
-    if (error) return;
-    const link = linkWhatsapp(mensaje(consulta));
-    // En el celular se abre en el lugar: el navegador de Instagram y el de Facebook pueden bloquear las ventanas nuevas
-    if (matchMedia("(pointer: coarse)").matches) window.location.href = link;
-    else window.open(link, "_blank", "noopener");
+    if (!error) abrirWhatsapp(consulta);
   };
 
   const marcar = (id) => cambiar({ extras: extras.includes(id) ? extras.filter((x) => x !== id) : [...extras, id] });
@@ -36,30 +33,27 @@ export default function Consulta({ consulta, cambiar }) {
         <div>
           <Titulo
             icono="palmera"
-            etiqueta="Reservas"
-            texto="Armamos el mensaje con lo que elijas y se abre tu WhatsApp. Te respondemos con disponibilidad y tarifa."
+            etiqueta="Consultas"
+            texto="Contanos cuándo venís: armamos el mensaje con lo que elijas y se abre tu WhatsApp. Te respondemos con disponibilidad y tarifa."
           >
-            Contanos cuándo venís
+            Tu pausa en Federación
           </Titulo>
           <ul className="contacto">
             <li>
-              <LuMessageCircle aria-hidden="true" />
-              <span>
-                <a href={`https://wa.me/${CONTACTO.whatsapp}`} target="_blank" rel="noopener">{CONTACTO.whatsappVisible}</a>
-                <a href={`https://wa.me/${CONTACTO.whatsapp2}`} target="_blank" rel="noopener">{CONTACTO.whatsapp2Visible}</a>
-              </span>
-            </li>
-            <li>
-              <LuPhone aria-hidden="true" />
-              <a href={`tel:${CONTACTO.telefono}`}>{CONTACTO.telefonoVisible}</a>
+              <FaWhatsapp aria-hidden="true" />
+              <a href={linkWhatsapp(SALUDO)} target="_blank" rel="noopener">{CONTACTO.whatsappVisible}</a>
             </li>
             <li>
               <LuMail aria-hidden="true" />
               <a href={`mailto:${CONTACTO.email}`}>{CONTACTO.email}</a>
             </li>
             <li>
+              <LuInstagram aria-hidden="true" />
+              <a href={CONTACTO.instagram} target="_blank" rel="noopener">@apartcostanorte</a>
+            </li>
+            <li>
               <IconoMarca nombre="lugar" />
-              <a href={CONTACTO.mapa} target="_blank" rel="noopener">{CONTACTO.direccion}</a>
+              <a href={MAPA.link} target="_blank" rel="noopener">{CONTACTO.direccion}</a>
             </li>
           </ul>
         </div>
@@ -86,7 +80,7 @@ export default function Consulta({ consulta, cambiar }) {
             </div>
             {chicas.length > 0 && (
               <p className="opciones-nota">
-                Para {personas} personas {chicas.length > 1 ? "quedan chicos" : "queda chico"}: {chicas.map((u) => u.nombre.toLowerCase()).join(" y ")}.
+                Para {personas} personas {chicas.length > 1 ? "quedan chicas" : "queda chica"}: {chicas.map((u) => u.nombre.toLowerCase()).join(", ")}.
               </p>
             )}
           </fieldset>
@@ -105,8 +99,11 @@ export default function Consulta({ consulta, cambiar }) {
             {mostrarError ? error : resumen}
           </p>
           <button className="boton" type="submit">
-            <LuMessageCircle aria-hidden="true" /> Consultar por WhatsApp
+            <FaWhatsapp aria-hidden="true" /> Consultá tu fecha por WhatsApp
           </button>
+          <p>
+            Antes de señar, mirá las <a href="#cancelacion">condiciones de cancelación</a>.
+          </p>
         </form>
       </div>
     </section>

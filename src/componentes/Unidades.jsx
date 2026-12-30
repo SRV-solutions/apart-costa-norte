@@ -1,47 +1,40 @@
 import { useState } from "react";
-import { LuCheck, LuImages, LuUsers } from "react-icons/lu";
-import { INCLUIDO, OPCIONALES, UNIDADES } from "../datos/apart";
+import { LuCheck, LuImages } from "react-icons/lu";
+import { AMBIENTES, EQUIPAMIENTO_VARIABLE, INCLUIDO, OPCIONALES, UNIDADES } from "../datos/apart";
 import { sirve } from "../datos/consulta";
-import { adicionalDe, pesos, tarifaDe } from "../datos/ejemplos";
-import Ejemplo from "./Ejemplo";
 import Foto from "./Foto";
 import Galeria from "./Galeria";
 import Titulo from "./Titulo";
-
-function Tarifa({ id }) {
-  const tarifa = tarifaDe(id);
-  if (!tarifa) return null;
-  return (
-    <p className="tarifa">
-      <strong>{pesos(tarifa.precio)}</strong> por persona, por noche <Ejemplo dato={tarifa} />
-    </p>
-  );
-}
-
-function Adicional({ id }) {
-  const adicional = adicionalDe(id);
-  if (!adicional) return null;
-  return (
-    <dd>
-      <strong>{adicional.texto}</strong> <Ejemplo dato={adicional} />
-    </dd>
-  );
-}
 
 export default function Unidades({ personas, cambiar }) {
   const [galeria, setGaleria] = useState(null); // { unidad, indice }
 
   // Si no entran todas las personas elegidas, se ajusta a lo que admite la unidad
-  const elegir = (u) => cambiar({ unidad: u.id, ...(!sirve(u, personas) && { personas: u.max }) });
+  const elegir = (id) => {
+    const u = UNIDADES.find((x) => x.id === id);
+    cambiar({ unidad: id, ...(u && !sirve(u, personas) && { personas: u.max }) });
+  };
 
   return (
     <section id="unidades" className="seccion">
       <div className="ancho">
-        <Titulo icono="cama" etiqueta="Unidades y servicios" texto="Tres tipos de unidad, todas con baño privado y aire frío-calor.">
+        <Titulo icono="cama" etiqueta="Unidades y servicios" texto="Doce unidades, para parejas, familias y grupos de hasta seis personas.">
           Elegí tu lugar
         </Titulo>
-        <div className="unidades">
+        <ul className="tipos">
           {UNIDADES.map((u) => (
+            <li key={u.id}>
+              <strong>{u.nombre}</strong>
+              <span>{u.max} personas</span>
+              <span>
+                {u.cantidad} {u.cantidad > 1 ? "unidades" : "unidad"}
+              </span>
+              {u.detalle && <span className="tipos-detalle">{u.detalle}</span>}
+            </li>
+          ))}
+        </ul>
+        <div className="unidades">
+          {AMBIENTES.map((u) => (
             <article className="unidad" key={u.id}>
               <div className="unidad-fotos">
                 <ul className="deslizable" aria-label={`Fotos: ${u.nombre}`}>
@@ -58,12 +51,8 @@ export default function Unidades({ personas, cambiar }) {
                 </button>
               </div>
               <h3>{u.nombre}</h3>
-              <p className="unidad-capacidad">
-                <LuUsers aria-hidden="true" /> {u.capacidad}
-              </p>
               <p>{u.texto}</p>
-              <Tarifa id={u.id} />
-              <a className="boton borde" href="#consultar" onClick={() => elegir(u)}>
+              <a className="boton borde" href="#consultar" onClick={() => elegir(u.unidad)}>
                 Consultar {u.nombre.toLowerCase()}
               </a>
             </article>
@@ -72,7 +61,7 @@ export default function Unidades({ personas, cambiar }) {
 
         <div className="servicios">
           <div>
-            <h3>Incluido en tu estadía</h3>
+            <h3>En todas las unidades</h3>
             <ul className="incluido">
               {INCLUIDO.map((i) => (
                 <li key={i}>
@@ -80,15 +69,16 @@ export default function Unidades({ personas, cambiar }) {
                 </li>
               ))}
             </ul>
+            <p className="variable">{EQUIPAMIENTO_VARIABLE}</p>
           </div>
           <div>
-            <h3>Si querés sumar</h3>
+            <h3>Adicionales opcionales</h3>
+            <p className="variable">No están incluidos: se piden con consulta previa.</p>
             <dl className="opcionales">
               {OPCIONALES.map((o) => (
                 <div key={o.id}>
                   <dt>{o.nombre}</dt>
                   <dd>{o.texto}</dd>
-                  <Adicional id={o.id} />
                 </div>
               ))}
             </dl>

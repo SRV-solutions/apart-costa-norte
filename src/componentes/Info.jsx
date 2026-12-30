@@ -6,7 +6,7 @@ export default function Info() {
   return (
     <section id="info" className="seccion info">
       <div className="ancho info-grilla">
-        <Titulo icono="info" etiqueta="Info útil" texto="¿Te quedó otra duda? Escribinos y te contestamos nosotros, los dueños.">
+        <Titulo icono="info" etiqueta="Info útil" texto="¿Te quedó otra duda? Escribinos por WhatsApp y te contestamos.">
           Lo que conviene saber antes de venir
         </Titulo>
         <div>

@@ -14,20 +14,15 @@
   .boton-icono:hover { background: color-mix(in srgb, var(--salvia) 28%, transparent); }
 }
 
-/* Barra fija del celular */
-.barra-movil { display: none; }
+/* WhatsApp flotante: siempre visible en el celular */
+.flotante { display: none; position: fixed; right: max(16px, env(safe-area-inset-right)); bottom: calc(16px + env(safe-area-inset-bottom)); z-index: 15; place-items: center; width: 60px; height: 60px; border: 2px solid var(--sobre-accion); border-radius: 50%; background: var(--accion); color: var(--sobre-accion); font-size: 2rem; box-shadow: 0 8px 22px -6px var(--sombra); }
+.flotante:focus-visible { border-radius: 50%; }
 
 @media (max-width: 959px) {
+  .flotante { display: grid; }
   .boton-menu { display: grid; }
   .menu { display: none; position: absolute; inset: 100% 0 auto; flex-direction: column; align-items: stretch; gap: 0; max-height: calc(100dvh - 76px); overflow-y: auto; padding: 8px var(--margen) 24px; border-bottom: 1px solid var(--linea); background: var(--fondo-alt); }
   .menu.abierto { display: flex; }
   .menu a:not(.boton) { padding-block: 14px; border-bottom: 1px solid var(--linea); font-size: 1.1875rem; }
   .menu .boton { min-height: 50px; margin-top: 20px; }
-}
-
-@media (max-width: 639px) {
-  .barra-movil { display: flex; gap: 10px; position: fixed; inset: auto 0 0; z-index: 15; padding: 10px var(--margen) calc(10px + env(safe-area-inset-bottom)); background: var(--vidrio); -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px); box-shadow: 0 -6px 24px -10px var(--sombra); }
-  .barra-movil .boton { flex: 1; padding-inline: 12px; }
-  .barra-movil .borde { flex: 0 0 52px; padding: 0; }
-  .barra-movil.escondida { visibility: hidden; }
 }

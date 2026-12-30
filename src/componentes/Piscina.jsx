@@ -13,7 +13,7 @@ export default function Piscina() {
   return (
     <section id="piscina" className="seccion bloque">
       <div className="ancho">
-        <Titulo icono="agua" etiqueta="Agua y jardín" texto="Fresca cuando hace calor y climatizada de mayo a septiembre.">
+        <Titulo icono="agua" etiqueta="Agua y jardín" texto="Abierta los doce meses: agua fresca en verano y climatizada, a unos 40 °C, de mayo a septiembre.">
           Piscina todo el año
         </Titulo>
         <ol className="meses" aria-label="Cómo está la piscina en cada mes">

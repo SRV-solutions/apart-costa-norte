@@ -1,5 +1,5 @@
 // Modo claro u oscuro. Al abrir lo pone el script de index.html, para que no parpadee; acá se cambia y se recuerda.
-const COLOR_BARRA = { claro: "#ebe2d2", oscuro: "#223941" }; // --fondo-alt de cada modo, en estilos/tema.css
+const COLOR_BARRA = { claro: "#eae2d3", oscuro: "#243b42" }; // --fondo-alt de cada modo, en estilos/tema.css
 
 export const temaActual = () => document.documentElement.dataset.tema;
 

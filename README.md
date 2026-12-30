@@ -20,8 +20,8 @@ a `main` se publica solo.
 ## Dónde cambiar cada cosa
 
 - Textos, teléfonos, unidades, servicios, meses de piscina climatizada y preguntas: `src/datos/apart.js`.
-- Tarifas, precio de adicionales y reseñas, hoy **de ejemplo**: `src/datos/ejemplos.js`. Se ven solo
-  con `npm run dev`; en la web publicada no aparecen hasta que tengan `ejemplo: false`.
+- La web no lleva precios, por pedido del apart: `npm test` lo controla.
+- Puntuación de Google y de Booking: `RESENAS`, en `src/datos/apart.js`. Se actualiza a mano.
 - Logo: `src/componentes/Logo.jsx`; el símbolo solo, en `public/logo.svg`. Íconos de la marca:
   `src/componentes/IconoMarca.jsx`. Las fuentes se cargan en `src/main.jsx`.
 - Cuentas de fechas y mensaje de WhatsApp: `src/datos/consulta.js`.

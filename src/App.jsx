@@ -1,11 +1,11 @@
 import { useState } from "react";
-import BarraMovil from "./componentes/BarraMovil";
+import BotonWhatsapp from "./componentes/BotonWhatsapp";
 import Cabecera from "./componentes/Cabecera";
 import Portada from "./componentes/Portada";
 import Unidades from "./componentes/Unidades";
 import Piscina from "./componentes/Piscina";
 import Ubicacion from "./componentes/Ubicacion";
-import Resenas from "./componentes/Resenas";
+import Reservas from "./componentes/Reservas";
 import Info from "./componentes/Info";
 import Consulta from "./componentes/Consulta";
 import Pie from "./componentes/Pie";
@@ -26,12 +26,12 @@ export default function App() {
         <Unidades personas={consulta.personas} cambiar={cambiar} />
         <Piscina />
         <Ubicacion />
-        <Resenas />
         <Info />
+        <Reservas />
         <Consulta consulta={consulta} cambiar={cambiar} />
       </main>
       <Pie />
-      <BarraMovil />
+      <BotonWhatsapp />
     </>
   );
 }

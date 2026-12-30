@@ -1,19 +1,27 @@
-// Todos los datos del apart que muestra la web. Salen de las placas «Info útil v2» de su Drive (29/12/2026, las
-// mismas de Instagram) y, donde no dicen nada, de departamentoscostanorte.com.ar. Lo que falta confirmar está en docs/pendientes.md.
-// Las tarifas y todo lo que es de ejemplo está aparte, en ejemplos.js.
+// Todos los datos del apart que muestra la web. Salen del brief de Maiten Eizaga (29/12/2026) y, donde no dice nada, de las
+// placas «Info útil v2» de su Drive. Lo que falta confirmar está en docs/pendientes.md.
+// Pedido del apart: la web no lleva precios, ni reseñas que no sean reales.
 export const CONTACTO = {
   whatsapp: "5493456496308",
   whatsappVisible: "+54 9 3456 49-6308",
-  whatsapp2: "5493456433670",
-  whatsapp2Visible: "+54 9 3456 43-3670",
-  telefono: "+543456481090",
-  telefonoVisible: "(03456) 48-1090",
   email: "apartcostanorte@gmail.com",
-  direccion: "Antártida Argentina 584, Federación, Entre Ríos",
-  mapa: "https://www.google.com/maps/search/?api=1&query=Apart+Costa+Norte+Ant%C3%A1rtida+Argentina+584+Federaci%C3%B3n+Entre+R%C3%ADos",
+  direccion: "Antártida Argentina 584, Federación, Entre Ríos",
   instagram: "https://www.instagram.com/apartcostanorte/",
-  facebook: "https://www.facebook.com/bungalows.costanorte",
 };
+
+export const SALUDO = "Hola! Vi la web de Apart Costa Norte y quiero consultar disponibilidad";
+
+// La ficha de Google todavía se llama «Bungalows Costa Norte»
+export const MAPA = {
+  link: "https://maps.google.com/?cid=12787301189434431491",
+  incrustado: "https://maps.google.com/maps?cid=12787301189434431491&hl=es&z=16&output=embed",
+};
+
+// Puntuaciones leídas en cada sitio el 29/12/2026: cambian, hay que actualizarlas a mano
+export const RESENAS = [
+  { sitio: "Google", puntaje: "4,1", sobre: 5, cantidad: "143 reseñas", link: MAPA.link },
+  { sitio: "Booking", puntaje: "9,4", sobre: 10, cantidad: "40 comentarios", link: "https://www.booking.com/hotel/ar/apart-costa-norte.es-ar.html" },
+];
 
 export const NOCHES_MINIMAS = 2;
 export const PERSONAS_MAXIMAS = 6;
@@ -22,17 +30,27 @@ export const SECCIONES = [
   ["unidades", "Unidades"],
   ["piscina", "Piscina"],
   ["ubicacion", "Ubicación"],
+  ["reservas", "Reservas"],
   ["info", "Info útil"],
 ];
 
-// Fotos: [archivo, qué se ve, ancho en píxeles si no es 1200]
+// Las 12 unidades, para 44 personas en total
 export const UNIDADES = [
+  { id: "matrimonial", nombre: "Matrimonial", cantidad: 1, max: 2, detalle: "Monoambiente" },
+  { id: "triple", nombre: "Triple", cantidad: 5, max: 3, detalle: "También en dos ambientes" },
+  { id: "cuadruple", nombre: "Cuádruple", cantidad: 4, max: 4 },
+  { id: "quintuple", nombre: "Quíntuple", cantidad: 1, max: 5 },
+  { id: "sextuple", nombre: "Séxtuple", cantidad: 1, max: 6, detalle: "Dúplex" },
+];
+
+// Las que tienen fotos. `unidad` es la que queda elegida al consultar (vacía: la que recomienden).
+// Fotos: [archivo, qué se ve, ancho en píxeles si no es 1200]
+export const AMBIENTES = [
   {
     id: "monoambiente",
+    unidad: "",
     nombre: "Monoambiente",
-    max: 5,
-    capacidad: "De 2 a 5 personas",
-    texto: "Un solo ambiente amplio, con mesa para comer adentro. Hay monoambientes para 2 o 3 personas y otros más grandes, para 4 o 5.",
+    texto: "Un solo ambiente amplio, con mesa para comer adentro. Contanos cuántos son y te decimos cuál les queda mejor.",
     fotos: [
       ["mono-1", "Monoambiente con mesa, sillas y cama junto al ventanal", 800],
       ["mono-2", "Cama matrimonial y cama individual", 800],
@@ -45,23 +63,20 @@ export const UNIDADES = [
   },
   {
     id: "dos-ambientes",
+    unidad: "triple",
     nombre: "Dos ambientes",
-    max: 4,
-    capacidad: "Hasta 4 personas",
-    texto: "Dormitorio con cama matrimonial, separado del estar. Para familias o para quien quiere dormir aparte.",
+    texto: "Dormitorio con cama matrimonial, separado del estar con cama individual. Para tres personas.",
     fotos: [
-      ["dos-1", "Dormitorio con cama matrimonial y toallas"],
-      ["dos-2", "Dormitorio con respaldo de madera"],
+      ["dos-1", "Dormitorio con cama matrimonial, respaldo de madera y toallas"],
       ["dos-3", "Baño privado"],
       ["dos-4", "Estar con mesa y cama individual"],
     ],
   },
   {
     id: "duplex",
+    unidad: "sextuple",
     nombre: "Dúplex",
-    max: 6,
-    capacidad: "Hasta 6 personas",
-    texto: "Dos plantas, dos entradas independientes, dos aires y dos televisores. El más cómodo para ir en grupo.",
+    texto: "Dos plantas, dos baños y balcón a la calle. El más cómodo para ir en grupo, hasta seis personas.",
     fotos: [
       ["duplex-1", "Dormitorio de la planta alta con techo de madera"],
       ["duplex-2", "Cama matrimonial, televisor y salida al balcón"],
@@ -77,29 +92,36 @@ export const UNIDADES = [
 
 export const INCLUIDO = [
   "Aire frío-calor",
-  "Wi-Fi",
+  "Ventilador",
   "Televisor",
+  "Wi-Fi",
   "Heladera",
-  "Microondas y pava eléctrica",
-  "Vajilla básica",
+  "Microondas",
+  "Pava eléctrica",
+  "Vajilla y utensilios",
+  "Sommiers",
   "Ropa de cama y toallas",
   "Baño privado",
-  "Piscina, jardín y reposeras",
-  "Limpieza, con repaso cada 3 días",
+  "Limpieza cada 3 días",
 ];
 
+export const EQUIPAMIENTO_VARIABLE =
+  "Algunas unidades cuentan además con horno eléctrico, anafe, tostadora, cafetera, exprimidor o balcón con vista al atardecer.";
+
+// No están incluidos: siempre con consulta previa
 export const OPCIONALES = [
-  { id: "desayuno", nombre: "Desayuno completo", texto: "A pedido: facturas, pan, bizcochitos, fiambre, queso, mermeladas e infusiones. $12.000 por persona y por día." },
-  { id: "jacuzzi", nombre: "Jacuzzi climatizado", texto: "Por turnos, con reserva previa." },
-  { id: "mascota", nombre: "Viajar con mascota", texto: "Con aviso y confirmación previa. Tiene un adicional." },
+  { id: "desayuno", nombre: "Desayuno completo", texto: "A pedido: facturas, pan, bizcochitos, fiambre, queso, mermeladas e infusiones." },
+  { id: "jacuzzi", nombre: "Jacuzzi climatizado", texto: "Independiente de la piscina. Se habilita con reserva previa: no queda encendido todo el día." },
+  { id: "batas", nombre: "Batas y reposeras", texto: "Se alquilan aparte." },
+  { id: "mascota", nombre: "Viajar con mascota", texto: "Con aviso y confirmación previa." },
 ];
 
-// Meses (1 a 12) con la piscina climatizada: «climatizada mayo–sep»
+// Meses (1 a 12) con la piscina climatizada
 export const MESES_CLIMATIZADA = [5, 6, 7, 8, 9];
 
 export const ESPACIOS = [
   { video: "piscina-sol", texto: "Reposeras al sol, entre palmeras", alt: "Piscina con reposeras, sombrilla y palmeras" },
-  { foto: "jacuzzi", texto: "Jacuzzi climatizado, por turnos", alt: "Jacuzzi al aire libre frente al jardín, con un plato de frutas en el borde" },
+  { foto: "jacuzzi", texto: "Jacuzzi climatizado, con reserva previa", alt: "Jacuzzi al aire libre frente al jardín, con un plato de frutas en el borde" },
   { video: "jardin", texto: "Jardín con sombra y lugar para sentarse", alt: "Jardín con palmeras y banco, visto desde la galería de arriba" },
   { foto: "piscina", texto: "Piscina con escalones", alt: "Piscina con escalones, rodeada de palmeras" },
 ];
@@ -117,12 +139,70 @@ export const PASEOS = [
   { nombre: "Costanera y playas del lago", texto: "Arena, sombra y guardavidas en el centro de la ciudad, sobre el lago Salto Grande.", video: "lago", alt: "Costanera del lago Salto Grande al atardecer" },
 ];
 
+// Condiciones: se muestran antes de señar
+export const RESERVAS = [
+  {
+    id: "pago",
+    icono: "estrella",
+    nombre: "Reserva y pago",
+    grupos: [
+      { puntos: ["Estadía mínima: 2 noches.", "Con el 50 % de seña queda congelada tu fecha."] },
+      {
+        titulo: "Medios de pago",
+        puntos: ["Precio especial en efectivo o por transferencia bancaria.", "Hasta 3 cuotas sin interés con tarjeta de crédito."],
+      },
+    ],
+  },
+  {
+    id: "cancelacion",
+    icono: "info",
+    nombre: "Cancelación y cambios de fecha",
+    grupos: [
+      {
+        titulo: "Si avisás a tiempo",
+        puntos: [
+          "Temporada alta (verano y feriados largos): con 15 días o más.",
+          "Temporada baja: con 7 días o más.",
+          "La seña no se devuelve en dinero: queda como saldo a favor para reprogramar, según disponibilidad. La validez te la confirmamos al reservar.",
+        ],
+      },
+      {
+        titulo: "Fuera de ese plazo",
+        puntos: ["Si cancelás más tarde o no te presentás, se pierde la seña del 50 %.", "Si te vas antes de lo previsto, se abona el total reservado."],
+      },
+    ],
+  },
+  {
+    id: "mascotas",
+    icono: "palmera",
+    nombre: "Mascotas",
+    grupos: [
+      {
+        puntos: [
+          "Aceptamos mascotas con aviso y confirmación previa al reservar.",
+          "Perros pequeños o medianos: como referencia, hasta 10–13 kg. Máximo una mascota por unidad.",
+        ],
+      },
+      {
+        titulo: "Condiciones",
+        puntos: [
+          "Vacunas y desparasitación al día.",
+          "Con correa en los espacios comunes, y sin entrar a la piscina ni al jacuzzi.",
+          "Sin subir a camas ni sillones. Traé sus platos y su manta.",
+          "Tiene un adicional único por limpieza especial y un depósito en garantía, que se devuelve íntegro a la salida si la unidad queda en condiciones. Consultá los valores al reservar.",
+        ],
+      },
+    ],
+  },
+];
+
 export const INFO = [
-  ["¿Cuál es la estadía mínima?", "Dos noches, en todas las unidades."],
-  ["¿Cómo reservo?", "Con una seña del 50 %. Desde que te la confirmamos, quedan fijas tu fecha y tu tarifa."],
-  ["¿Cómo puedo pagar?", "Por transferencia, depósito o tarjeta, en 3 cuotas sin interés."],
-  ["¿Cuáles son los horarios?", "Entrás desde las 12 del mediodía y la salida es hasta las 9 de la mañana."],
-  ["¿Puedo cocinar en la unidad?", "Las unidades no tienen cocina. Sí tienen heladera, microondas, pava eléctrica y vajilla básica para resolver desayunos y comidas simples."],
-  ["¿Tienen cochera?", "No tenemos cochera propia dentro del complejo."],
-  ["¿Puedo ir con mi mascota?", "Sí, con aviso y confirmación previa. Tiene un adicional y cada huésped responde por los daños."],
+  ["¿Cuáles son los horarios?", "Ingreso (check-in) desde las 12:00. Salida (check-out) hasta las 9:30."],
+  [
+    "¿Tienen estacionamiento?",
+    "El complejo no cuenta con cochera propia ni estacionamiento interno. Estamos en una zona residencial tranquila a media cuadra de las Termas; quienes llegan en auto pueden consultarnos al reservar por opciones para estacionar en la zona.",
+  ],
+  ["¿Puedo cocinar en la unidad?", "Todas tienen heladera, microondas, pava eléctrica, vajilla y utensilios. Algunas suman horno eléctrico o anafe: si lo necesitás, avisanos al consultar."],
+  ["¿El desayuno y el jacuzzi están incluidos?", "No, son adicionales opcionales. Pedilos al consultar y te contamos cómo se reservan."],
+  ["¿La piscina se usa en invierno?", "Sí, está abierta todo el año. De mayo a septiembre está climatizada, a unos 40 °C."],
 ];

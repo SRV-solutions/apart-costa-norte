@@ -7,10 +7,11 @@ export default function Pie() {
       <div className="ancho">
         <Logo />
         <p className="etiqueta">Federación · Entre Ríos</p>
+        <p className="lema">Descanso, agua y naturaleza a pasos de las termas.</p>
         <p>{CONTACTO.direccion}</p>
         <p className="pie-redes">
           <a href={CONTACTO.instagram} target="_blank" rel="noopener">Instagram</a>
-          <a href={CONTACTO.facebook} target="_blank" rel="noopener">Facebook</a>
+          <a href={`mailto:${CONTACTO.email}`}>Correo</a>
         </p>
         <p className="pie-srv">
           <a href="https://wearesrv.com" target="_blank" rel="noopener">
