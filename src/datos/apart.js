@@ -1,5 +1,5 @@
-// Todos los datos del apart que muestra la web. Salen de las placas «Info útil v2» de su Drive (29/12/2026, las mismas de Instagram) y, donde
-// Instagram no dice nada, de departamentoscostanorte.com.ar. Lo que falta confirmar está en docs/pendientes.md.
+// Todos los datos del apart que muestra la web. Salen de las placas «Info útil v2» de su Drive (29/12/2026, las
+// mismas de Instagram) y, donde no dicen nada, de departamentoscostanorte.com.ar. Lo que falta confirmar está en docs/pendientes.md.
 // Las tarifas y todo lo que es de ejemplo está aparte, en ejemplos.js.
 export const CONTACTO = {
   whatsapp: "5493456496308",
@@ -29,7 +29,6 @@ export const UNIDADES = [
   {
     id: "monoambiente",
     nombre: "Monoambiente",
-    min: 1,
     max: 5,
     capacidad: "De 2 a 5 personas",
     texto: "Un solo ambiente amplio, con mesa para comer adentro. Hay para 2 o 3 personas y más grandes, para 4 o 5.",
@@ -44,7 +43,6 @@ export const UNIDADES = [
   {
     id: "dos-ambientes",
     nombre: "Dos ambientes",
-    min: 2,
     max: 4,
     capacidad: "Hasta 4 personas",
     texto: "Dormitorio con cama matrimonial, separado del estar. Para familias o para quien quiere dormir aparte.",
@@ -58,7 +56,6 @@ export const UNIDADES = [
   {
     id: "duplex",
     nombre: "Dúplex",
-    min: 4,
     max: 6,
     capacidad: "Hasta 6 personas",
     texto: "Dos plantas, dos entradas independientes, dos aires y dos televisores. El más cómodo para ir en grupo.",

@@ -7,6 +7,16 @@
     <meta name="description" content="Monoambientes, departamentos y dúplex con piscina y jardín en Federación, Entre Ríos. A 50 metros de las Termas y a una cuadra del lago. Consultá tus fechas por WhatsApp." />
     <link rel="canonical" href="https://apartcostanorte.wearesrv.com/" />
     <meta name="theme-color" content="#ebe2d2" />
+    <script>
+      // Modo claro u oscuro antes de pintar: el que se eligió o, si no, el del dispositivo (ver src/datos/tema.js)
+      (function () {
+        var modo;
+        try { modo = localStorage.getItem("tema"); } catch (e) {}
+        if (modo !== "claro" && modo !== "oscuro") modo = matchMedia("(prefers-color-scheme: dark)").matches ? "oscuro" : "claro";
+        document.documentElement.dataset.tema = modo;
+        document.querySelector('meta[name="theme-color"]').content = modo === "oscuro" ? "#223941" : "#ebe2d2";
+      })();
+    </script>
     <link rel="icon" href="/logo.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="/icono-celular.png" />
     <meta property="og:type" content="website" />

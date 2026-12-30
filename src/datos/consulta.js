@@ -26,7 +26,7 @@ export function errorDeFechas(llegada, salida, hoy = hoyISO()) {
   return "";
 }
 
-export const sirve = (unidad, personas) => personas >= unidad.min && personas <= unidad.max;
+export const sirve = (unidad, personas) => personas <= unidad.max;
 
 export const climatizada = (mes) => MESES_CLIMATIZADA.includes(mes);
 

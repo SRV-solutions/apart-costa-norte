@@ -1,0 +1,59 @@
+/* Elementos sueltos y piezas que usan varias secciones */
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 88px; -webkit-text-size-adjust: 100%; background: var(--fondo); }
+html.sin-scroll { overflow: hidden; }
+body { margin: 0; overflow-x: clip; background: var(--fondo); color: var(--texto); font: 400 1.0625rem/1.6 var(--textos); }
+img { display: block; max-width: 100%; height: auto; }
+h1, h2, h3, p, ul, ol, dl, dd, figure, blockquote, fieldset { margin: 0; padding: 0; }
+ul, ol { list-style: none; }
+fieldset { min-width: 0; border: 0; }
+a { color: inherit; }
+button, input, select { font: inherit; color: inherit; }
+button { cursor: pointer; }
+h1, h2, h3 { font-family: var(--titulos); font-weight: 600; font-variant-numeric: lining-nums; text-wrap: balance; }
+h1, h2 { line-height: 1.04; letter-spacing: -0.015em; }
+h1 { font-size: clamp(2.9rem, 6.2vw, 5.4rem); }
+h2 { font-size: clamp(2.3rem, 4.4vw, 3.7rem); }
+h3 { font-size: 1.75rem; line-height: 1.15; }
+:focus-visible { outline: 3px solid var(--texto-suave); outline-offset: 3px; border-radius: 4px; }
+
+.ancho { width: min(1240px, 100% - 2 * var(--margen)); margin-inline: auto; }
+.seccion { padding-block: clamp(64px, 9vw, 128px); }
+.titulo { max-width: 40rem; margin-bottom: clamp(30px, 4vw, 56px); }
+.titulo p { margin-top: 14px; }
+.titulo p, .bajada { max-width: 36rem; font-size: 1.1875rem; text-wrap: pretty; }
+
+/* Bloque oscuro que empieza con el arco del logo */
+.bloque { position: relative; margin-top: var(--arco); background: var(--bloque); color: var(--sobre-bloque); --arco: clamp(18px, 4vw, 60px); }
+.bloque::before { content: ""; position: absolute; inset: auto 0 calc(100% - 1px); height: var(--arco); border-radius: 50% 50% 0 0 / 100% 100% 0 0; background: inherit; }
+.bloque :focus-visible { outline-color: var(--agua); }
+
+.boton { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 50px; padding: 12px 24px; border: 1.5px solid var(--accion); border-radius: 999px; background: var(--accion); color: var(--sobre-accion); font-weight: 600; line-height: 1.2; text-decoration: none; transition: background-color 0.2s, border-color 0.2s, color 0.2s; }
+.boton:hover { border-color: var(--accion-hover); background: var(--accion-hover); }
+.boton.borde { background: transparent; color: var(--texto); }
+.boton.borde:hover { border-color: var(--accion); background: var(--accion); color: var(--sobre-accion); }
+.boton svg { flex: none; font-size: 1.2em; }
+
+/* Fila de fotos que se pasa con el dedo */
+.deslizable { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
+.deslizable::-webkit-scrollbar { display: none; }
+.deslizable > li { flex: none; scroll-snap-align: start; }
+
+.logo { display: block; width: 196px; height: auto; }
+.logo-vapor { fill: currentColor; }
+.logo-horizonte { fill: var(--salvia); }
+
+.ejemplo { display: inline-block; margin-left: 4px; padding: 3px 10px; border-radius: 999px; background: var(--tibia); color: var(--petroleo); font-size: 0.875rem; font-weight: 600; line-height: 1.4; white-space: nowrap; }
+.oculto { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.saltar { position: fixed; top: -80px; left: 16px; z-index: 30; padding: 12px 18px; border-radius: 8px; background: var(--accion); color: var(--sobre-accion); }
+.saltar:focus { top: 12px; }
+
+@media (max-width: 639px) {
+  :root { --margen: 18px; }
+  .logo { width: 168px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { transition: none !important; }
+}

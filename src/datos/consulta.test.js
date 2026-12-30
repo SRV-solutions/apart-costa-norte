@@ -29,6 +29,7 @@ test("las fechas se validan", () => {
 test("siempre hay una unidad para cada cantidad de personas", () => {
   for (let p = 1; p <= PERSONAS_MAXIMAS; p++) assert.ok(UNIDADES.some((u) => sirve(u, p)), `${p} personas`);
   assert.deepEqual(UNIDADES.filter((u) => sirve(u, 6)).map((u) => u.id), ["duplex"]);
+  assert.equal(UNIDADES.filter((u) => sirve(u, 2)).length, 3);
 });
 
 test("la piscina está climatizada de mayo a septiembre", () => {

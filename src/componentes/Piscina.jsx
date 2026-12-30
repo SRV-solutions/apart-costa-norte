@@ -14,7 +14,7 @@ export default function Piscina() {
   const actual = new Date().getMonth();
 
   return (
-    <section id="piscina" className="seccion piscina">
+    <section id="piscina" className="seccion bloque">
       <div className="ancho">
         <div className="titulo">
           <h2>Piscina todo el año</h2>
@@ -36,7 +36,7 @@ export default function Piscina() {
           <span className="tibia">Climatizada</span>
           <span className="ahora">Ahora: {climatizada(actual + 1) ? "climatizada" : "fresca"}</span>
         </p>
-        <ul className="tira" aria-label="Fotos de los espacios comunes">
+        <ul className="deslizable espacios" aria-label="Fotos de los espacios comunes">
           {FOTOS.map(([foto, texto, alt]) => (
             <li key={foto}>
               <Foto nombre={foto} alt={alt} sizes="(min-width: 960px) 23vw, 72vw" />

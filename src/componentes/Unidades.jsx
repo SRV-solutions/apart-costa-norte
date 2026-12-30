@@ -30,8 +30,8 @@ function Adicional({ id }) {
 export default function Unidades({ personas, cambiar }) {
   const [galeria, setGaleria] = useState(null); // { unidad, indice }
 
-  // Si la cantidad de personas elegida no entra en esa unidad, se ajusta a lo que admite
-  const elegir = (u) => cambiar({ unidad: u.id, ...(!sirve(u, personas) && { personas: personas < u.min ? u.min : u.max }) });
+  // Si no entran todas las personas elegidas, se ajusta a lo que admite la unidad
+  const elegir = (u) => cambiar({ unidad: u.id, ...(!sirve(u, personas) && { personas: u.max }) });
 
   return (
     <section id="unidades" className="seccion">
@@ -44,7 +44,7 @@ export default function Unidades({ personas, cambiar }) {
           {UNIDADES.map((u) => (
             <article className="unidad" key={u.id}>
               <div className="unidad-fotos">
-                <ul className="unidad-tira" aria-label={`Fotos: ${u.nombre}`}>
+                <ul className="deslizable" aria-label={`Fotos: ${u.nombre}`}>
                   {u.fotos.map(([foto, alt], i) => (
                     <li key={foto}>
                       <button type="button" onClick={() => setGaleria({ unidad: u, indice: i })}>

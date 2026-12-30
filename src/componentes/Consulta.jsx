@@ -8,7 +8,13 @@ export default function Consulta({ consulta, cambiar }) {
   const [enviado, setEnviado] = useState(false);
   const { llegada, salida, personas, unidad, extras } = consulta;
   const error = errorDeFechas(llegada, salida);
+  const chicas = UNIDADES.filter((u) => !sirve(u, personas));
   const cantidad = error ? 0 : noches(llegada, salida);
+
+  const mostrarError = error && (enviado || (llegada && salida));
+  const resumen = cantidad
+    ? `${cantidad} noches para ${personas} ${personas === 1 ? "persona" : "personas"}.`
+    : "Si todavía no tenés fecha, consultanos igual.";
 
   const enviar = (e) => {
     e.preventDefault();
@@ -61,10 +67,17 @@ export default function Consulta({ consulta, cambiar }) {
               {UNIDADES.map((u) => (
                 <label className="opcion" key={u.id}>
                   <input type="radio" name="unidad" checked={unidad === u.id} disabled={!sirve(u, personas)} onChange={() => cambiar({ unidad: u.id })} />
-                  <span>{u.nombre}</span>
+                  <span>
+                    {u.nombre}, hasta {u.max}
+                  </span>
                 </label>
               ))}
             </div>
+            {chicas.length > 0 && (
+              <p className="opciones-nota">
+                Para {personas} personas {chicas.length > 1 ? "quedan chicos" : "queda chico"}: {chicas.map((u) => u.nombre.toLowerCase()).join(" y ")}.
+              </p>
+            )}
           </fieldset>
           <fieldset>
             <legend>Me interesa sumar</legend>
@@ -77,8 +90,8 @@ export default function Consulta({ consulta, cambiar }) {
               ))}
             </div>
           </fieldset>
-          <p className={error && enviado ? "aviso error" : "aviso"} role="status">
-            {error && (enviado || (llegada && salida)) ? error : cantidad ? `${cantidad} noches para ${personas} ${personas === 1 ? "persona" : "personas"}.` : "Si todavía no tenés fecha, consultanos igual."}
+          <p className={mostrarError ? "aviso error" : "aviso"} role="status">
+            {mostrarError ? error : resumen}
           </p>
           <button className="boton" type="submit">
             <LuMessageCircle aria-hidden="true" /> Consultar por WhatsApp

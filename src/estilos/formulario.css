@@ -1,0 +1,51 @@
+/* Campos de fecha y personas (portada y consulta) y formulario completo */
+.campo { display: grid; grid-template-columns: minmax(0, 1fr); gap: 6px; min-width: 0; }
+.campo-nombre, legend { padding: 0; font-size: 0.9375rem; font-weight: 600; }
+.campo-caja { position: relative; display: block; min-width: 0; }
+/* En iOS el campo de fecha trae un ancho mínimo propio que ignora la grilla: sin appearance se comporta como los demás */
+.campo input, .campo select { -webkit-appearance: none; appearance: none; display: block; width: 100%; min-width: 0; max-width: 100%; height: 50px; margin: 0; padding: 0 38px 0 12px; border: 1.5px solid var(--borde-campo); border-radius: 10px; background: var(--campo); font-size: 1rem; line-height: 47px; text-align: left; }
+.campo input::-webkit-date-and-time-value { margin: 0; text-align: left; }
+/* El ícono del navegador queda invisible y estirado: se toca en cualquier parte del campo */
+.campo input::-webkit-calendar-picker-indicator { position: absolute; inset: 0; width: auto; height: auto; margin: 0; padding: 0; opacity: 0; cursor: pointer; }
+.campo-caja > svg { position: absolute; top: 16px; right: 12px; font-size: 1.125rem; color: var(--texto-suave); pointer-events: none; }
+/* Sin fecha elegida, iOS muestra el campo en blanco: se tapa el texto del navegador y se dice qué hacer */
+.campo input.vacio:not(:focus) { color: transparent; }
+.campo-ayuda { position: absolute; top: 0; left: 13px; line-height: 50px; color: var(--texto-suave); white-space: nowrap; pointer-events: none; }
+.campo input:focus ~ .campo-ayuda { visibility: hidden; }
+
+.consultar-grilla { display: grid; grid-template-columns: 1fr 1.25fr; gap: clamp(36px, 6vw, 96px); align-items: start; }
+.consultar .bajada { margin-top: 18px; }
+.contacto { margin-top: 26px; }
+.contacto li { display: flex; gap: 14px; }
+.contacto svg { flex: none; margin-top: 13px; font-size: 1.2rem; color: var(--texto-suave); }
+.contacto a { display: flex; align-items: center; min-height: 46px; text-decoration-color: var(--salvia); text-underline-offset: 4px; overflow-wrap: anywhere; }
+
+.formulario { display: grid; grid-template-columns: minmax(0, 1fr); gap: 28px; padding: clamp(20px, 3vw, 38px); border-radius: var(--radio); background: var(--fondo-alt); }
+.formulario-fechas { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+.opciones { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 10px; }
+.opcion { position: relative; }
+.opcion input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.opcion span { display: block; padding: 11px 18px; border: 1.5px solid var(--borde-campo); border-radius: 999px; background: var(--campo); font-weight: 500; line-height: 1.4; }
+.opcion input:hover:enabled + span { border-color: var(--accion); }
+.opcion input:checked + span { border-color: var(--accion); background: var(--accion); color: var(--sobre-accion); }
+.opcion input:focus-visible + span { outline: 3px solid var(--texto-suave); outline-offset: 3px; }
+.opcion input:disabled { cursor: not-allowed; }
+.opcion input:disabled + span { border-style: dashed; background: transparent; color: var(--texto-suave); }
+.opciones-nota { margin-top: 12px; font-size: 1rem; }
+.aviso { min-height: 1.6em; }
+.aviso.error { color: var(--error); font-weight: 600; }
+
+@media (max-width: 959px) {
+  .consultar-grilla { grid-template-columns: minmax(0, 1fr); }
+}
+
+@media (max-width: 639px) {
+  .formulario-fechas { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 10px; }
+  .formulario-fechas .campo-personas { grid-column: 1 / -1; }
+  .campo input { padding-right: 32px; }
+  .campo-caja > svg { right: 10px; }
+}
+
+@media (max-width: 350px) {
+  .formulario-fechas, .reserva { grid-template-columns: minmax(0, 1fr); }
+}

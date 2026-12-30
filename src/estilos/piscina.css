@@ -1,0 +1,31 @@
+/* Una franja con los doce meses: fresca o climatizada */
+.fresca { --color: var(--agua); }
+.tibia { --color: var(--tibia); }
+.meses { display: grid; grid-template-columns: repeat(12, 1fr); gap: 4px; }
+.meses li { display: flex; align-items: end; justify-content: center; height: 92px; padding-bottom: 12px; background: var(--color); color: var(--petroleo); font-weight: 600; }
+.meses li:first-child { border-radius: var(--radio) 0 0 var(--radio); }
+.meses li:last-child { border-radius: 0 var(--radio) var(--radio) 0; }
+.meses .actual { position: relative; box-shadow: 0 0 0 3px var(--bloque), 0 0 0 6px var(--sobre-bloque); }
+.referencias { display: flex; flex-wrap: wrap; gap: 8px 26px; margin-top: 20px; }
+.referencias [class]:not(.ahora)::before { content: ""; display: inline-block; width: 14px; height: 14px; margin-right: 9px; border-radius: 4px; background: var(--color); vertical-align: -1px; }
+.ahora { margin-left: auto; font-weight: 600; }
+
+.espacios { gap: 20px; margin-top: clamp(40px, 5vw, 64px); }
+.espacios > li { width: calc((100% - 60px) / 4); }
+.espacios img { width: 100%; aspect-ratio: 3 / 4; border-radius: var(--radio); object-fit: cover; }
+.espacios p { margin-top: 12px; line-height: 1.4; }
+
+@media (max-width: 959px) {
+  .espacios { gap: 14px; margin-inline: calc(-1 * var(--margen)); padding-inline: var(--margen); scroll-padding-inline: var(--margen); }
+  .espacios > li { width: min(72vw, 330px); }
+}
+
+@media (max-width: 639px) {
+  .meses { grid-template-columns: repeat(6, 1fr); }
+  .meses li { align-items: center; height: 62px; padding-bottom: 0; }
+  .meses li:nth-child(1) { border-radius: var(--radio) 0 0; }
+  .meses li:nth-child(6) { border-radius: 0 var(--radio) 0 0; }
+  .meses li:nth-child(7) { border-radius: 0 0 0 var(--radio); }
+  .meses li:nth-child(12) { border-radius: 0 0 var(--radio); }
+  .ahora { width: 100%; margin-left: 0; }
+}

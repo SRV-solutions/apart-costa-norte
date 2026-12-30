@@ -22,10 +22,10 @@ a `main` se publica solo.
 - Textos, teléfonos, unidades, servicios, meses de piscina climatizada y preguntas: `src/datos/apart.js`.
 - Tarifas, precio de adicionales y reseñas, hoy **de ejemplo**: `src/datos/ejemplos.js`. Se ven solo
   con `npm run dev`; en la web publicada no aparecen hasta que tengan `ejemplo: false`.
-- Marca nueva: colores y tipografías en las primeras líneas de `src/estilos.css` (las fuentes se cargan en
-  `src/main.jsx`), logo en `src/componentes/Logo.jsx` y `public/logo.svg`.
+- Logo: `src/componentes/Logo.jsx` y `public/logo.svg`. Las fuentes se cargan en `src/main.jsx`.
 - Cuentas de fechas y mensaje de WhatsApp: `src/datos/consulta.js`.
-- Colores y diseño: `src/estilos.css`.
+- Colores y tipografías, en modo claro y oscuro: `src/estilos/tema.css`. El resto del diseño, por sección, en
+  `src/estilos/`.
 - Fotos: `public/fotos`. Cada una tiene además una versión `-chica` (640 px) para el celular.
 - Título y vista previa al compartir: `index.html`. Ahí está también el dominio.
 
